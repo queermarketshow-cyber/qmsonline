@@ -4497,7 +4497,7 @@ a.sost-card.sost-cta:focus-visible {
 
 }
 /* ============================================================
-   PATCH LOCANDINA INTERA + FRECCE SEMPRE VISIBILI E CLICCABILI
+   PATCH FINALE: OMBRE INCLUSE NEL CALCOLO + FRECCIA DESTRA LIBERA
 ============================================================ */
 
 #future-calendar {
@@ -4516,11 +4516,14 @@ a.sost-card.sost-cta:focus-visible {
 .calendar-event-item .event-poster-media {
   position: absolute !important;
   top: 0.5rem !important;
-  right: 4.5rem !important;
-  width: min(38vw, 440px) !important;
-  max-width: 42vw !important;
+  right: 5rem !important;
+  width: min(35vw, 410px) !important;
+  max-width: calc(38vw - 24px) !important;
   height: auto !important;
-  max-height: min(56dvh, 390px) !important;
+  max-height: calc(min(54dvh, 370px) - 24px) !important;
+  padding-right: 18px !important;
+  padding-bottom: 18px !important;
+  box-sizing: border-box !important;
   display: flex !important;
   align-items: flex-start !important;
   justify-content: flex-end !important;
@@ -4537,8 +4540,9 @@ a.sost-card.sost-cta:focus-visible {
   display: block !important;
   width: auto !important;
   height: auto !important;
-  max-width: 100% !important;
-  max-height: min(56dvh, 390px) !important;
+  max-width: calc(100% - 18px) !important;
+  max-height: calc(min(54dvh, 370px) - 24px) !important;
+  box-sizing: border-box !important;
   object-fit: contain !important;
   object-position: top right !important;
   border: 4px solid #fff !important;
@@ -4584,6 +4588,8 @@ a.sost-card.sost-cta:focus-visible {
     width: 100% !important;
     max-width: 100% !important;
     max-height: 52dvh !important;
+    padding-right: 16px !important;
+    padding-bottom: 16px !important;
     justify-content: center !important;
     transform: none !important;
     margin-top: 1rem !important;
@@ -4593,8 +4599,8 @@ a.sost-card.sost-cta:focus-visible {
   .calendar-event-item .event-poster-media img,
   .featured-event-image,
   .calendar-event-image {
-    max-width: 100% !important;
-    max-height: 52dvh !important;
+    max-width: calc(100% - 16px) !important;
+    max-height: calc(52dvh - 16px) !important;
     object-fit: contain !important;
   }
 }
