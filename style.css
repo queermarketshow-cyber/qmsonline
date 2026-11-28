@@ -4497,18 +4497,30 @@ a.sost-card.sost-cta:focus-visible {
 
 }
 /* ============================================================
-   PATCH LOCANDINA INTERA + AUTO-ADATTAMENTO AL BOX
+   PATCH LOCANDINA INTERA + FRECCE SEMPRE VISIBILI E CLICCABILI
 ============================================================ */
+
+#future-calendar {
+  position: relative !important;
+}
+
+#prev-month,
+#next-month {
+  position: relative !important;
+  z-index: 30 !important;
+  flex-shrink: 0 !important;
+  pointer-events: auto !important;
+}
 
 .featured-event-card .event-poster-media,
 .calendar-event-item .event-poster-media {
   position: absolute !important;
-  top: 0 !important;
-  right: 2% !important;
-  width: min(46vw, 520px) !important;
-  max-width: 48vw !important;
+  top: 0.5rem !important;
+  right: 4.5rem !important;
+  width: min(38vw, 440px) !important;
+  max-width: 42vw !important;
   height: auto !important;
-  max-height: min(68dvh, 520px) !important;
+  max-height: min(56dvh, 390px) !important;
   display: flex !important;
   align-items: flex-start !important;
   justify-content: flex-end !important;
@@ -4526,7 +4538,7 @@ a.sost-card.sost-cta:focus-visible {
   width: auto !important;
   height: auto !important;
   max-width: 100% !important;
-  max-height: min(68dvh, 520px) !important;
+  max-height: min(56dvh, 390px) !important;
   object-fit: contain !important;
   object-position: top right !important;
   border: 4px solid #fff !important;
@@ -4536,14 +4548,12 @@ a.sost-card.sost-cta:focus-visible {
     16px 16px 0 #000 !important;
 }
 
-/* Rimuoviamo ::after sul box così non copre o sforma la locandina intera */
 .featured-event-card .event-poster-media::after,
 .calendar-event-item .event-poster-media::after {
   display: none !important;
   content: none !important;
 }
 
-/* Leggibilità del testo quando passa sopra la locandina */
 .featured-event-card .featured-event-body,
 .calendar-event-item .calendar-event-info {
   position: relative !important;
@@ -4573,7 +4583,7 @@ a.sost-card.sost-cta:focus-visible {
     right: auto !important;
     width: 100% !important;
     max-width: 100% !important;
-    max-height: 55dvh !important;
+    max-height: 52dvh !important;
     justify-content: center !important;
     transform: none !important;
     margin-top: 1rem !important;
@@ -4584,7 +4594,7 @@ a.sost-card.sost-cta:focus-visible {
   .featured-event-image,
   .calendar-event-image {
     max-width: 100% !important;
-    max-height: 55dvh !important;
+    max-height: 52dvh !important;
     object-fit: contain !important;
   }
 }
