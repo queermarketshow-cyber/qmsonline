@@ -4497,14 +4497,8 @@ a.sost-card.sost-cta:focus-visible {
 
 }
 /* ============================================================
-   PATCH DEFINITIVA: LOCANDINA IN ALTO A DESTRA (ANCHE SOTTO TESTO)
+   PATCH LOCANDINA INTERA + AUTO-ADATTAMENTO AL BOX
 ============================================================ */
-
-.featured-event-card,
-.calendar-event-item,
-.month-block {
-  position: relative !important;
-}
 
 .featured-event-card .event-poster-media,
 .calendar-event-item .event-poster-media {
@@ -4512,13 +4506,16 @@ a.sost-card.sost-cta:focus-visible {
   top: 0 !important;
   right: 2% !important;
   width: min(46vw, 520px) !important;
-  max-width: 520px !important;
+  max-width: 48vw !important;
   height: auto !important;
-  max-height: 440px !important;
+  max-height: min(68dvh, 520px) !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  overflow: visible !important;
   transform: rotate(2deg) !important;
   z-index: 1 !important;
   pointer-events: none !important;
-  overflow: hidden !important;
 }
 
 .featured-event-card .event-poster-media img,
@@ -4526,11 +4523,12 @@ a.sost-card.sost-cta:focus-visible {
 .featured-event-image,
 .calendar-event-image {
   display: block !important;
-  width: 100% !important;
+  width: auto !important;
   height: auto !important;
-  max-height: 440px !important;
-  object-fit: cover !important;
-  object-position: center top !important;
+  max-width: 100% !important;
+  max-height: min(68dvh, 520px) !important;
+  object-fit: contain !important;
+  object-position: top right !important;
   border: 4px solid #fff !important;
   border-radius: 0 !important;
   box-shadow:
@@ -4538,22 +4536,14 @@ a.sost-card.sost-cta:focus-visible {
     16px 16px 0 #000 !important;
 }
 
-/* Sfumatura scura sopra l'immagine per garantire leggibilità dove il testo la scavalca */
+/* Rimuoviamo ::after sul box così non copre o sforma la locandina intera */
 .featured-event-card .event-poster-media::after,
 .calendar-event-item .event-poster-media::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.35) 38%,
-    rgba(0, 0, 0, 0.08) 100%
-  ) !important;
-  pointer-events: none !important;
+  display: none !important;
+  content: none !important;
 }
 
-/* Testo sempre sopra la locandina */
+/* Leggibilità del testo quando passa sopra la locandina */
 .featured-event-card .featured-event-body,
 .calendar-event-item .calendar-event-info {
   position: relative !important;
@@ -4569,10 +4559,10 @@ a.sost-card.sost-cta:focus-visible {
   position: relative !important;
   z-index: 2 !important;
   text-shadow:
-    3px 3px 0 #000,
-    -1px -1px 0 #000,
-    1px -1px 0 #000,
-    -1px 1px 0 #000 !important;
+    4px 4px 0 #000,
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000 !important;
 }
 
 @media (max-width: 768px) {
@@ -4584,12 +4574,17 @@ a.sost-card.sost-cta:focus-visible {
     width: 100% !important;
     max-width: 100% !important;
     max-height: 55dvh !important;
+    justify-content: center !important;
     transform: none !important;
     margin-top: 1rem !important;
   }
 
-  .featured-event-card .event-poster-media::after,
-  .calendar-event-item .event-poster-media::after {
-    display: none !important;
+  .featured-event-card .event-poster-media img,
+  .calendar-event-item .event-poster-media img,
+  .featured-event-image,
+  .calendar-event-image {
+    max-width: 100% !important;
+    max-height: 55dvh !important;
+    object-fit: contain !important;
   }
 }
