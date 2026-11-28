@@ -45,7 +45,6 @@
 
   const state = {
     events: [],
-    selectedCategory: "Tutti",
     activeMonthIndex: 0,
     mobileSlideIndex: 0,
     archiveFilters: {
@@ -436,7 +435,10 @@
     getFeaturedContainers().forEach((el) => {
       el.innerHTML = loadingMarkup;
     });
-    if (dom.filters) dom.filters.innerHTML = "";
+    if (dom.filters) {
+      dom.filters.innerHTML = "";
+      dom.filters.style.display = "none";
+    }
     if (dom.monthContainer) dom.monthContainer.innerHTML = loadingMarkup;
     if (dom.mobileCarousel) dom.mobileCarousel.innerHTML = loadingMarkup;
     if (dom.mobileDots) dom.mobileDots.innerHTML = "";
@@ -461,7 +463,10 @@
     getFeaturedContainers().forEach((el) => {
       el.innerHTML = errorMarkup;
     });
-    if (dom.filters) dom.filters.innerHTML = "";
+    if (dom.filters) {
+      dom.filters.innerHTML = "";
+      dom.filters.style.display = "none";
+    }
     if (dom.monthContainer) {
       dom.monthContainer.innerHTML = `<p class="empty-state">Calendario non disponibile al momento.</p>`;
     }
@@ -534,13 +539,13 @@
 
     const dateLabel = formatDateRangeIT(nextEvent.start, nextEvent.end);
     const cardMarkup = `
-      <article class="featured-event-card" data-event-id="${escapeHTML(nextEvent.id)}">
+      <article class="featured-event-card event-card-shout" data-event-id="${escapeHTML(nextEvent.id)}">
         <div class="featured-event-body">
           <div class="event-categories">${renderCategoriesHTML(nextEvent.categories)}</div>
           <time class="event-date" datetime="${escapeHTML(nextEvent.start)}">
             ${escapeHTML(dateLabel)}${nextEvent.time ? ` · ${escapeHTML(nextEvent.time)}` : ""}
           </time>
-          <h3 class="event-title">${escapeHTML(nextEvent.title)}</h3>
+          <h3 class="event-title event-title-shout">${escapeHTML(nextEvent.title.toUpperCase())}</h3>
           ${renderLocationHTML(nextEvent)}
           ${nextEvent.description ? `<p class="event-description">${escapeHTML(nextEvent.description)}</p>` : ""}
           ${renderEntryAndTicketHTML(nextEvent)}
@@ -554,36 +559,11 @@
     });
   }
 
-  function getFilteredUpcoming(upcomingEvents) {
-    if (state.selectedCategory === "Tutti") return upcomingEvents;
-    return upcomingEvents.filter((evt) => evt.categories.includes(state.selectedCategory));
-  }
-
-  function renderFilters(upcomingEvents) {
-    if (!dom.filters) return;
-
-    const allCats = upcomingEvents.flatMap((e) => e.categories || []).filter(Boolean);
-    const categories = ["Tutti", ...new Set(allCats)];
-
-    if (!categories.includes(state.selectedCategory)) {
-      state.selectedCategory = "Tutti";
+  function renderFilters() {
+    if (dom.filters) {
+      dom.filters.innerHTML = "";
+      dom.filters.style.display = "none";
     }
-
-    dom.filters.innerHTML = categories
-      .map((cat) => {
-        const isActive = cat === state.selectedCategory;
-        return `
-          <button
-            type="button"
-            class="filter-btn ${isActive ? "is-active" : ""}"
-            data-category="${escapeHTML(cat)}"
-            aria-pressed="${isActive}"
-          >
-            ${escapeHTML(cat)}
-          </button>
-        `;
-      })
-      .join("");
   }
 
   function groupEventsByMonth(events) {
@@ -607,14 +587,14 @@
   function renderEventItemHTML(evt) {
     const dateLabel = formatDateRangeIT(evt.start, evt.end);
     return `
-      <article class="calendar-event-item" data-event-id="${escapeHTML(evt.id)}">
+      <article class="calendar-event-item event-card-shout" data-event-id="${escapeHTML(evt.id)}">
         <div class="calendar-event-info">
           <div class="calendar-event-meta">
             <time datetime="${escapeHTML(evt.start)}">${escapeHTML(dateLabel)}</time>
             ${evt.time ? `<span class="event-time">${escapeHTML(evt.time)}</span>` : ""}
             <div class="event-categories">${renderCategoriesHTML(evt.categories)}</div>
           </div>
-          <h4 class="event-title">${escapeHTML(evt.title)}</h4>
+          <h4 class="event-title event-title-shout">${escapeHTML(evt.title.toUpperCase())}</h4>
           ${renderLocationHTML(evt)}
           ${evt.description ? `<p class="event-description">${escapeHTML(evt.description)}</p>` : ""}
           ${renderEntryAndTicketHTML(evt)}
@@ -628,7 +608,7 @@
     if (!dom.monthContainer) return;
 
     if (!monthGroups.length) {
-      dom.monthContainer.innerHTML = `<p class="empty-state">Nessun evento futuro per il filtro selezionato.</p>`;
+      dom.monthContainer.innerHTML = `<p class="empty-state">Nessun evento futuro in programma al momento.</p>`;
       if (dom.prevMonthBtn) dom.prevMonthBtn.disabled = true;
       if (dom.nextMonthBtn) dom.nextMonthBtn.disabled = true;
       return;
@@ -665,7 +645,7 @@
     const activeSlide = monthGroups[state.mobileSlideIndex];
 
     dom.mobileCarousel.innerHTML = `
-      <div class="mobile-slide" data-month="${escapeHTML(activeSlide.key)}">
+      <div class="mobile-slide mobile-event-card" data-month="${escapeHTML(activeSlide.key)}">
         <h3 class="month-title">${escapeHTML(formatMonthYearIT(activeSlide.monthDate))}</h3>
         <div class="month-events-list">
           ${activeSlide.events.map(renderEventItemHTML).join("")}
@@ -938,10 +918,9 @@
   function renderAll() {
     const { upcoming, past } = splitEvents(state.events);
     renderFeaturedEvent(upcoming);
-    renderFilters(upcoming);
+    renderFilters();
 
-    const filteredUpcoming = getFilteredUpcoming(upcoming);
-    const monthGroups = groupEventsByMonth(filteredUpcoming);
+    const monthGroups = groupEventsByMonth(upcoming);
     renderDesktopCalendar(monthGroups);
     renderMobileCarousel(monthGroups);
     renderArchive(past);
@@ -951,31 +930,17 @@
     if (state.listenersBound) return;
     state.listenersBound = true;
 
-    dom.filters?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-category]");
-      if (!btn) return;
-      state.selectedCategory = btn.dataset.category || "Tutti";
-      state.activeMonthIndex = 0;
-      state.mobileSlideIndex = 0;
-
-      const { upcoming } = splitEvents(state.events);
-      renderFilters(upcoming);
-      const monthGroups = groupEventsByMonth(getFilteredUpcoming(upcoming));
-      renderDesktopCalendar(monthGroups);
-      renderMobileCarousel(monthGroups);
-    });
-
     dom.prevMonthBtn?.addEventListener("click", () => {
       if (state.activeMonthIndex > 0) {
         state.activeMonthIndex -= 1;
         const { upcoming } = splitEvents(state.events);
-        renderDesktopCalendar(groupEventsByMonth(getFilteredUpcoming(upcoming)));
+        renderDesktopCalendar(groupEventsByMonth(upcoming));
       }
     });
 
     dom.nextMonthBtn?.addEventListener("click", () => {
       const { upcoming } = splitEvents(state.events);
-      const groups = groupEventsByMonth(getFilteredUpcoming(upcoming));
+      const groups = groupEventsByMonth(upcoming);
       if (state.activeMonthIndex < groups.length - 1) {
         state.activeMonthIndex += 1;
         renderDesktopCalendar(groups);
@@ -986,13 +951,13 @@
       if (state.mobileSlideIndex > 0) {
         state.mobileSlideIndex -= 1;
         const { upcoming } = splitEvents(state.events);
-        renderMobileCarousel(groupEventsByMonth(getFilteredUpcoming(upcoming)));
+        renderMobileCarousel(groupEventsByMonth(upcoming));
       }
     });
 
     dom.mobileNextBtn?.addEventListener("click", () => {
       const { upcoming } = splitEvents(state.events);
-      const groups = groupEventsByMonth(getFilteredUpcoming(upcoming));
+      const groups = groupEventsByMonth(upcoming);
       if (state.mobileSlideIndex < groups.length - 1) {
         state.mobileSlideIndex += 1;
         renderMobileCarousel(groups);
@@ -1004,7 +969,7 @@
       if (!dot) return;
       state.mobileSlideIndex = Number(dot.dataset.slideIndex) || 0;
       const { upcoming } = splitEvents(state.events);
-      renderMobileCarousel(groupEventsByMonth(getFilteredUpcoming(upcoming)));
+      renderMobileCarousel(groupEventsByMonth(upcoming));
     });
 
     document.addEventListener("click", (e) => {
