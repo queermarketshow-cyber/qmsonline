@@ -3330,3 +3330,276 @@ a.sost-card.sost-cta:focus-visible {
 * {
   scrollbar-width: none;
 }
+/* =====================================================
+   QMS · FILM GRAIN DEFINITIVO
+===================================================== */
+
+/* superfici che devono sembrare carta */
+
+.eventi-hero,
+.archive-hero,
+.manifesto-container,
+.qms-sostienici-section,
+.contact-section{
+    position:relative;
+    isolation:isolate;
+}
+
+/* grain */
+
+.eventi-hero::before,
+.archive-hero::before,
+.manifesto-container::before,
+.qms-sostienici-section::before,
+.contact-section::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:0;
+
+    background:url("images/film-grain.png") repeat;
+    background-size:300px auto;
+
+    opacity:.18;
+
+    mix-blend-mode:screen;
+}
+
+/* contenuti sopra il grain */
+
+.eventi-hero > *,
+.archive-hero > *,
+.manifesto-container > *,
+.qms-sostienici-section > *,
+.contact-section > *{
+    position:relative;
+    z-index:1;
+}
+/* ---------------------------------
+   STRUTTURA SEZIONI
+--------------------------------- */
+
+.scroll-section,
+.manifesto-section,
+.archive-section,
+.events-section,
+.eventi-hero,
+.contact-section,
+.qms-gallery-narrativa,
+.qms-sostienici-section,
+.artists-page-main,
+.qms-archive-page,
+#manifesto-extended,
+#sostienici-dettagli,
+#archivio{
+    position:relative;
+    overflow:hidden;
+}
+
+.scroll-section > *,
+.manifesto-section > *,
+.archive-section > *,
+.events-section > *,
+.eventi-hero > *,
+.contact-section > *,
+.qms-gallery-narrativa > *,
+.qms-sostienici-section > *,
+.artists-page-main > *,
+.qms-archive-page > *,
+#manifesto-extended > *,
+#sostienici-dettagli > *,
+#archivio > *{
+    position:relative;
+    z-index:2;
+}
+
+/* ---------------------------------
+   WRAPPER STRAPPI
+--------------------------------- */
+
+.section-tears{
+    position:absolute;
+    inset:0;
+
+    overflow:visible;
+
+    pointer-events:none;
+    z-index:1;
+}
+
+/* ---------------------------------
+   STRAPPI BASE
+--------------------------------- */
+
+.tear{
+    position:absolute;
+    display:block;
+
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:contain;
+
+    pointer-events:none;
+}
+
+/* ---------------------------------
+   STRAPPI ORIZZONTALI
+--------------------------------- */
+
+.tear-top,
+.tear-bottom{
+    width:105%;
+    left:-2.5%;
+
+    aspect-ratio:10 / 1;
+
+    height:auto;
+}
+
+/* ---------------------------------
+   STRAPPI VERTICALI
+--------------------------------- */
+
+.tear-left,
+.tear-right{
+    height:105%;
+    top:-2.5%;
+
+    aspect-ratio:1 / 10;
+
+    width:auto;
+}
+
+/* ---------------------------------
+   POSIZIONI
+--------------------------------- */
+
+.tear-top{
+    top:-1rem;
+    transform:rotate(-2deg);
+}
+
+.tear-bottom{
+    bottom:-1rem;
+    transform:rotate(2deg);
+}
+
+.tear-left{
+    left:-2rem;
+}
+
+.tear-right{
+    right:-2rem;
+}
+
+/* ---------------------------------
+   ASSET ORIZZONTALI
+--------------------------------- */
+
+.tear-top.tear-foto,
+.tear-bottom.tear-foto{
+    background-image:url("images/strappo_foto_h.png");
+}
+
+.tear-top.tear-sporco,
+.tear-bottom.tear-sporco{
+    background-image:url("images/strappo_sporco_h.png");
+}
+
+.tear-top.tear-nero,
+.tear-bottom.tear-nero{
+    background-image:url("images/strappo_nero_h.png");
+}
+
+/* ---------------------------------
+   ASSET VERTICALI
+--------------------------------- */
+
+.tear-left.tear-foto,
+.tear-right.tear-foto{
+    background-image:url("images/strappo_foto_v.png");
+}
+
+.tear-left.tear-sporco,
+.tear-right.tear-sporco{
+    background-image:url("images/strappo_sporco_v.png");
+}
+
+.tear-left.tear-nero,
+.tear-right.tear-nero{
+    background-image:url("images/strappo_nero_v.png");
+}
+
+/* ---------------------------------
+   VARIANTI DIMENSIONE
+--------------------------------- */
+
+.tear-wide{
+    width:115%;
+}
+
+.tear-large{
+    width:90%;
+}
+
+.tear-small{
+    width:65%;
+}
+
+.tear-tall{
+    height:115%;
+}
+
+.tear-mid{
+    height:80%;
+}
+
+.tear-short{
+    height:55%;
+}
+
+/* ---------------------------------
+   OPACITÀ
+--------------------------------- */
+
+.tear-foto{
+    opacity:.6;
+}
+
+.tear-sporco{
+    opacity:.45;
+}
+
+.tear-nero{
+    opacity:.75;
+}
+
+/* ---------------------------------
+   VARIAZIONI ORGANICHE
+--------------------------------- */
+
+.section-tears .tear:nth-child(1){
+    filter:contrast(105%);
+}
+
+.section-tears .tear:nth-child(2){
+    filter:contrast(115%);
+}
+
+/* ---------------------------------
+   MOBILE
+--------------------------------- */
+
+@media (max-width:768px){
+
+    .tear-top,
+    .tear-bottom{
+        width:115%;
+        left:-7.5%;
+    }
+
+}
