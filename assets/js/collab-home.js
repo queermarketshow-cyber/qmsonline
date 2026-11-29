@@ -48,7 +48,7 @@ let randomPartners;
 
 const cachedPartners =
   sessionStorage.getItem(
-    "qms-random-partners"
+    "qms-random-network"
   );
 
 if (cachedPartners) {
@@ -59,12 +59,24 @@ if (cachedPartners) {
 } else {
 
   randomPartners =
-    [...partners]
-      .sort(() => Math.random() - 0.5)
-      .slice(0, VISIBLE_PARTNERS);
+
+    partners
+
+      .filter(
+        item => item.featured
+      )
+
+      .sort(
+        () => Math.random() - 0.5
+      )
+
+      .slice(
+        0,
+        VISIBLE_PARTNERS
+      );
 
   sessionStorage.setItem(
-    "qms-random-partners",
+    "qms-random-network",
     JSON.stringify(randomPartners)
   );
 }
@@ -80,7 +92,10 @@ window.addEventListener(
 
 window.addEventListener(
   "resize",
-  debounce(buildBoard, 300)
+  debounce(
+    buildBoard,
+    300
+  )
 );
 
 /* --------------------
@@ -93,24 +108,34 @@ function buildBoard() {
     .querySelectorAll(
       ".partner-node,.post-it,.stamp"
     )
-    .forEach(el => el.remove());
+    .forEach(
+      el => el.remove()
+    );
 
   svg.innerHTML = "";
 
   const shuffled =
+
     [...slots]
-      .sort(() => Math.random() - 0.5);
+
+      .sort(
+        () => Math.random() - 0.5
+      );
 
   randomPartners.forEach(
+
     (partner, index) => {
 
-      const slot = shuffled[index];
+      const slot =
+        shuffled[index];
 
       createPartner(
         partner,
         slot
       );
+
     }
+
   );
 
   createPostIts();
@@ -129,7 +154,10 @@ function createPartner(
 ) {
 
   const node =
-    document.createElement("article");
+    document.createElement("a");
+
+  node.href =
+    `collab.html#${partner.id}`;
 
   node.className =
     "partner-node";
@@ -146,11 +174,6 @@ function createPartner(
   node.style.top =
     `${slot.y}%`;
 
-  node.style.setProperty(
-    "--rotation",
-    `${rotate}deg`
-  );
-
   node.style.transform =
     `translate(-50%,-50%) rotate(${rotate}deg)`;
 
@@ -161,10 +184,15 @@ function createPartner(
     <img
       src="${partner.logo}"
       alt="${partner.name}"
+      loading="lazy"
     >
 
     <span class="partner-category">
-      ${partner.category}
+
+      ${getEntityLabel(
+        partner
+      )}
+
     </span>
 
     <h3>
@@ -182,12 +210,22 @@ function createPartner(
       </strong>
 
       <span>
+
         ${partner.category}
+
       </span>
 
       <p>
+
         ${partner.shortDescription}
+
       </p>
+
+      <small>
+
+        Apri scheda →
+
+      </small>
 
     </div>
 
@@ -267,17 +305,17 @@ function drawConnection(
     partnerId;
 
   path.setAttribute(
-    "d",
-    `
-    M ${x1} ${y1}
-    Q ${curveX} ${curveY}
-    ${x2} ${y2}
-    `
+    "class",
+    "connection"
   );
 
   path.setAttribute(
-    "class",
-    "connection"
+    "d",
+    `
+      M ${x1} ${y1}
+      Q ${curveX} ${curveY}
+      ${x2} ${y2}
+    `
   );
 
   svg.appendChild(path);
@@ -325,37 +363,41 @@ function setupCenterHover() {
 
   center.addEventListener(
     "mouseenter",
-    () => {
-
-      document
-        .querySelectorAll(
-          ".connection"
-        )
-        .forEach(
-          el => el.classList.add(
-            "active"
-          )
-        );
-
-    }
+    activateNetwork
   );
 
   center.addEventListener(
     "mouseleave",
-    () => {
-
-      document
-        .querySelectorAll(
-          ".connection"
-        )
-        .forEach(
-          el => el.classList.remove(
-            "active"
-          )
-        );
-
-    }
+    deactivateNetwork
   );
+}
+
+function activateNetwork() {
+
+  document
+    .querySelectorAll(
+      ".connection"
+    )
+    .forEach(
+      line =>
+        line.classList.add(
+          "active"
+        )
+    );
+}
+
+function deactivateNetwork() {
+
+  document
+    .querySelectorAll(
+      ".connection"
+    )
+    .forEach(
+      line =>
+        line.classList.remove(
+          "active"
+        )
+    );
 }
 
 /* --------------------
@@ -365,25 +407,34 @@ POST IT
 function createPostIts() {
 
   const notes = [
+
     "QUEER",
     "COMMUNITY",
     "CARE",
     "DIY",
+
     "ART",
     "MUTUALISM",
     "RESIST",
-    "LOVE"
+    "LOVE",
+
+    "NETWORK",
+    "SOLIDARITY"
+
   ];
 
   for (let i = 0; i < 4; i++) {
 
     const post =
-      document.createElement("div");
+      document.createElement(
+        "div"
+      );
 
     post.className =
       "post-it";
 
     post.textContent =
+
       notes[
         Math.floor(
           Math.random() *
@@ -411,22 +462,30 @@ STAMPS
 function createStamps() {
 
   const stamps = [
+
     "QMS",
     "NETWORK",
     "QUEER",
     "COLLAB",
-    "ART"
+    "ART",
+
+    "ARCHIVE",
+    "COMMUNITY"
+
   ];
 
   for (let i = 0; i < 3; i++) {
 
     const stamp =
-      document.createElement("div");
+      document.createElement(
+        "div"
+      );
 
     stamp.className =
       "stamp";
 
     stamp.textContent =
+
       stamps[
         Math.floor(
           Math.random() *
@@ -448,6 +507,33 @@ function createStamps() {
 }
 
 /* --------------------
+ENTITY LABELS
+-------------------- */
+
+function getEntityLabel(
+  item
+) {
+
+  switch (
+    item.entityType
+  ) {
+
+    case "publication":
+      return "PUBBLICAZIONE";
+
+    case "video":
+      return "VIDEO";
+
+    case "project":
+      return "PROGETTO";
+
+    default:
+      return item.category;
+  }
+
+}
+
+/* --------------------
 UTILS
 -------------------- */
 
@@ -457,8 +543,8 @@ function random(
 ) {
 
   return Math.floor(
-    Math.random() *
-    (max - min + 1)
+    Math.random()
+    * (max - min + 1)
   ) + min;
 }
 
@@ -471,12 +557,16 @@ function debounce(
 
   return () => {
 
-    clearTimeout(timer);
+    clearTimeout(
+      timer
+    );
 
     timer =
       setTimeout(
         fn,
         delay
       );
+
   };
+
 }

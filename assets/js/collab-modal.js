@@ -1,9 +1,8 @@
-import { partners }
-from "./partners.js";
+import { partners } from "assets/js/partners.js";
 
-/* -----------------------
-ELEMENTS
------------------------- */
+/* =====================================
+   ELEMENTS
+===================================== */
 
 const modal =
   document.querySelector(
@@ -20,9 +19,9 @@ const closeButton =
     "#modal-close"
   );
 
-/* -----------------------
-INIT
------------------------- */
+/* =====================================
+   INIT
+===================================== */
 
 export function initializeModalLinks() {
 
@@ -35,70 +34,160 @@ export function initializeModalLinks() {
 
     button.addEventListener(
       "click",
-      () => {
+      event => {
+
+        event.preventDefault();
 
         const id =
           button.dataset.partner;
 
-        const partner =
+        const item =
           partners.find(
             p => p.id === id
           );
 
-        openPartner(partner);
+        if (!item) return;
+
+        openItem(item);
+
       }
     );
+
   });
+
 }
 
-/* -----------------------
-OPEN
------------------------- */
+/* =====================================
+   ENTITY LABEL
+===================================== */
 
-function openPartner(partner) {
+function getEntityLabel(item) {
+
+  switch (item.entityType) {
+
+    case "publication":
+      return "PUBBLICAZIONE";
+
+    case "video":
+      return "VIDEO";
+
+    case "project":
+      return "PROGETTO";
+
+    default:
+      return item.category;
+
+  }
+
+}
+
+/* =====================================
+   ACTION LABEL
+===================================== */
+
+function getActionLabel(item) {
+
+  switch (item.entityType) {
+
+    case "video":
+      return "Guarda il video";
+
+    case "publication":
+      return "Scopri la pubblicazione";
+
+    default:
+      return "Visita il sito";
+
+  }
+
+}
+
+/* =====================================
+   OPEN
+===================================== */
+
+function openItem(item) {
 
   modalBody.innerHTML = `
 
     <div class="partner-detail">
 
       <div
-        class="partner-detail-logo"
+        class="partner-detail-header"
       >
 
-        <img
-          src="${partner.logo}"
-          alt="${partner.name}"
+        <div
+          class="partner-detail-logo"
         >
+
+          <img
+            src="${item.logo}"
+            alt="${item.name}"
+            loading="lazy"
+          >
+
+        </div>
+
+        <div
+          class="partner-detail-meta"
+        >
+
+          <span
+            class="partner-detail-category"
+          >
+
+            ${getEntityLabel(item)}
+
+          </span>
+
+          ${item.year
+            ? `
+              <span
+                class="partner-detail-year"
+              >
+                ${item.year}
+              </span>
+            `
+            : ""
+          }
+
+          ${item.location
+            ? `
+              <span
+                class="partner-detail-location"
+              >
+                ${item.location}
+              </span>
+            `
+            : ""
+          }
+
+        </div>
 
       </div>
 
-      <span
-        class="partner-detail-category"
-      >
-        ${partner.category}
-      </span>
-
       <h2>
-        ${partner.name}
+        ${item.name}
       </h2>
 
       <p
         class="partner-detail-description"
       >
-        ${partner.longDescription}
+
+        ${item.longDescription}
+
       </p>
 
       <div
         class="partner-detail-tags"
       >
 
-        ${partner.tags
+        ${(item.tags || [])
           .map(
-            tag =>
-            `
-            <span>
-              ${tag}
-            </span>
+            tag => `
+              <span>
+                ${tag}
+              </span>
             `
           )
           .join("")
@@ -107,17 +196,20 @@ function openPartner(partner) {
       </div>
 
       ${
-        partner.website
-        ? `
-          <a
-            href="${partner.website}"
-            target="_blank"
-            class="partner-link"
-          >
-            Visita il sito
-          </a>
-        `
-        : ""
+        item.website
+          ? `
+            <a
+              href="${item.website}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="partner-link"
+            >
+
+              ${getActionLabel(item)}
+
+            </a>
+          `
+          : ""
       }
 
     </div>
@@ -130,32 +222,85 @@ function openPartner(partner) {
 
   document.body.style.overflow =
     "hidden";
+
+  updateUrlHash(item.id);
+
 }
 
-/* -----------------------
-CLOSE
------------------------- */
+/* =====================================
+   URL STATE
+===================================== */
 
-closeButton.addEventListener(
-  "click",
-  closeModal
-);
+function updateUrlHash(id) {
 
-modal.addEventListener(
-  "click",
-  e => {
+  history.replaceState(
+    null,
+    "",
+    `#${id}`
+  );
 
-    if (
-      e.target === modal ||
-      e.target.classList.contains(
-        "partner-modal-overlay"
-      )
-    ) {
+}
 
-      closeModal();
+/* =====================================
+   CLOSE
+===================================== */
+
+function closeModal() {
+
+  modal.classList.remove(
+    "active"
+  );
+
+  document.body.style.overflow =
+    "";
+
+  history.replaceState(
+    null,
+    "",
+    window.location.pathname
+  );
+
+}
+
+/* =====================================
+   EVENTS
+===================================== */
+
+if (closeButton) {
+
+  closeButton.addEventListener(
+    "click",
+    closeModal
+  );
+
+}
+
+if (modal) {
+
+  modal.addEventListener(
+    "click",
+    e => {
+
+      if (
+
+        e.target === modal
+
+        ||
+
+        e.target.classList.contains(
+          "partner-modal-overlay"
+        )
+
+      ) {
+
+        closeModal();
+
+      }
+
     }
-  }
-);
+  );
+
+}
 
 document.addEventListener(
   "keydown",
@@ -166,16 +311,26 @@ document.addEventListener(
     ) {
 
       closeModal();
+
     }
+
   }
 );
 
-function closeModal() {
+/* =====================================
+   EXTERNAL OPEN SUPPORT
+===================================== */
 
-  modal.classList.remove(
-    "active"
-  );
+export function openItemById(id) {
 
-  document.body.style.overflow =
-    "";
+  const item =
+    partners.find(
+      partner =>
+        partner.id === id
+    );
+
+  if (!item) return;
+
+  openItem(item);
+
 }

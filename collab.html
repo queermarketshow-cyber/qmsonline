@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>
+    La Rete QMS | Queer Market Show
+  </title>
+
+  <meta
+    name="description"
+    content="Associazioni, collettivi, spazi culturali, pubblicazioni, video e progetti che attraversano la rete del Queer Market Show.">
+
+  <link
+    rel="stylesheet"
+    href="assets/css/style.css">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header class="navbar">
+
+    <div class="nav-container">
+
+      <a
+        href="index.html"
+        class="nav-logo">
+
+        <img
+          src="images/logo-qms.png"
+          alt="Queer Market Show">
+
+      </a>
+
+      <nav>
+
+        <ul>
+
+          <li>
+            <a href="index.html#about">
+              About
+            </a>
+          </li>
+
+          <li>
+            <a href="index.html#eventi">
+              Eventi
+            </a>
+          </li>
+
+          <li>
+            <a href="index.html#market">
+              Market
+            </a>
+          </li>
+
+          <li>
+            <a href="index.html#partnership">
+              Collaborazioni
+            </a>
+          </li>
+
+          <li>
+            <a href="index.html#contatti">
+              Contatti
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- BACK -->
+
+  <div class="collab-back">
+
+    <a href="index.html">
+
+      ← Torna al Queer Market Show
+
+    </a>
+
+  </div>
+
+  <!-- HERO -->
+
+  <section class="collab-hero">
+
+    <div class="collab-hero__content">
+
+      <span class="collab-kicker">
+
+        Archivio relazionale
+
+      </span>
+
+      <h1>
+
+        La Rete QMS
+
+      </h1>
+
+      <p>
+
+        Una costellazione di associazioni,
+        collettivi, spazi culturali,
+        pubblicazioni indipendenti,
+        produzioni audiovisive e
+        progettualità condivise.
+
+      </p>
+
+      <p>
+
+        Questa rete attraversa il
+        Queer Market Show e ne alimenta
+        la crescita, trasformandolo in uno
+        spazio di incontro tra pratiche
+        artistiche, attivismo, mutualismo,
+        cultura queer e immaginari radicali.
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- CONTROLS -->
+
+  <section class="collab-controls">
+
+    <div class="collab-controls-inner">
+
+      <input
+        id="collab-search"
+        type="search"
+        placeholder="Cerca nella rete...">
+
+      <div class="collab-filters">
+
+        <button
+          class="filter-btn active"
+          data-filter="all">
+
+          Tutto
+
+        </button>
+
+        <button
+          class="filter-btn"
+          data-filter="organization">
+
+          Realtà
+
+        </button>
+
+        <button
+          class="filter-btn"
+          data-filter="publication">
+
+          Pubblicazioni
+
+        </button>
+
+        <button
+          class="filter-btn"
+          data-filter="video">
+
+          Video
+
+        </button>
+
+      </div>
+
+      <div
+        id="collab-results-count"
+        class="collab-results">
+
+        0 elementi
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GRID -->
+
+  <section class="collab-archive">
+
+    <div
+      id="collab-grid"
+      class="collab-grid">
+
+      <!-- GENERATO DA JS -->
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="collab-footer-cta">
+
+    <div class="collab-footer-content">
+
+      <h2>
+
+        Una rete in continua espansione
+
+      </h2>
+
+      <p>
+
+        Collaborazioni,
+        editoria indipendente,
+        arti performative,
+        ricerca visuale,
+        produzione culturale
+        e pratiche di comunità
+        continuano ad arricchire questo archivio.
+
+      </p>
+
+      <a
+        href="mailto:info@queermarketshow.com"
+        class="btn-network">
+
+        Proponi una collaborazione →
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- MODAL -->
+
+  <div
+    id="partner-modal"
+    class="partner-modal">
+
+    <div
+      class="partner-modal-overlay">
+    </div>
+
+    <div
+      class="partner-modal-content">
+
+      <button
+        id="modal-close"
+        class="modal-close"
+        aria-label="Chiudi">
+
+        ✕
+
+      </button>
+
+      <div id="modal-body">
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+
+        <img
+          src="images/logo-qms.png"
+          alt="Queer Market Show">
+
+        <h3>
+          Queer Market Show APS
+        </h3>
+
+      </div>
+
+      <p>
+
+        Comunità, arte, attivismo,
+        cultura queer e pratiche
+        condivise nel cuore del Salento.
+
+      </p>
+
+      <div class="footer-links">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="index.html#about">
+          About
+        </a>
+
+        <a href="index.html#eventi">
+          Eventi
+        </a>
+
+        <a href="index.html#market">
+          Market
+        </a>
+
+        <a href="index.html#partnership">
+          Collaborazioni
+        </a>
+
+      </div>
+
+      <div class="footer-social">
+
+        <a
+          href="https://www.instagram.com/_qms_/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Instagram
+
+        </a>
+
+      </div>
+
+      <small>
+
+        © Queer Market Show APS
+
+      </small>
+
+    </div>
+
+  </footer>
+
+  <!-- SCRIPT -->
+
+  <script
+    type="module"
+    src="assets/js/collab-page.js">
+  </script>
+
+</body>
+
+</html>

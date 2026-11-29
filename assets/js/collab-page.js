@@ -1,5 +1,9 @@
 import { partners } from "assets/js/partners.js";
-import { initializeModalLinks } from "assets/js//collab-modal.js";
+import { initializeModalLinks } from "./collab-modal.js";
+
+/* =====================================
+   ELEMENTS
+===================================== */
 
 const grid =
   document.querySelector("#collab-grid");
@@ -10,7 +14,11 @@ const searchInput =
 const filterButtons =
   document.querySelectorAll(".filter-btn");
 
-let activeCategory = "all";
+/* =====================================
+   STATE
+===================================== */
+
+let activeType = "all";
 let searchTerm = "";
 
 /* =====================================
@@ -24,9 +32,13 @@ document.addEventListener(
     renderPartners(partners);
 
     setupFilters();
-
     setupSearch();
 
+    updateResultsCounter(
+      partners.length
+    );
+
+    openHashPartner();
   }
 );
 
@@ -36,7 +48,10 @@ document.addEventListener(
 
 function renderPartners(list) {
 
+  if (!grid) return;
+
   grid.innerHTML =
+
     list
       .map(createCard)
       .join("");
@@ -45,24 +60,48 @@ function renderPartners(list) {
 }
 
 /* =====================================
+   ENTITY LABEL
+===================================== */
+
+function getEntityLabel(item) {
+
+  switch (item.entityType) {
+
+    case "publication":
+      return "PUBBLICAZIONE";
+
+    case "video":
+      return "VIDEO";
+
+    case "project":
+      return "PROGETTO";
+
+    default:
+      return item.category;
+  }
+
+}
+
+/* =====================================
    CARD TEMPLATE
 ===================================== */
 
-function createCard(partner) {
+function createCard(item) {
 
   return `
 
     <article
       class="collab-card"
-      data-id="${partner.id}"
-      data-category="${partner.category}"
+      data-id="${item.id}"
+      data-category="${item.category}"
+      data-type="${item.entityType}"
     >
 
       <div class="collab-card-image">
 
         <img
-          src="${partner.logo}"
-          alt="${partner.name}"
+          src="${item.logo}"
+          alt="${item.name}"
           loading="lazy"
         >
 
@@ -70,21 +109,25 @@ function createCard(partner) {
 
       <div class="collab-card-content">
 
-        <span class="collab-card-category">
-          ${partner.category}
+        <span
+          class="collab-card-category"
+        >
+
+          ${getEntityLabel(item)}
+
         </span>
 
         <h3>
-          ${partner.name}
+          ${item.name}
         </h3>
 
         <p>
-          ${partner.shortDescription}
+          ${item.shortDescription}
         </p>
 
         <div class="collab-card-tags">
 
-          ${partner.tags
+          ${(item.tags || [])
             .slice(0, 3)
             .map(
               tag =>
@@ -96,8 +139,8 @@ function createCard(partner) {
 
         <button
           class="collab-open"
-          data-partner="${partner.id}"
-          aria-label="Apri scheda ${partner.name}"
+          data-partner="${item.id}"
+          aria-label="Apri scheda ${item.name}"
         >
           Esplora →
         </button>
@@ -127,6 +170,7 @@ function setupSearch() {
           .toLowerCase();
 
       applyFilters();
+
     }
   );
 }
@@ -137,28 +181,33 @@ function setupSearch() {
 
 function setupFilters() {
 
-  filterButtons.forEach(button => {
+  filterButtons.forEach(
+    button => {
 
-    button.addEventListener(
-      "click",
-      () => {
+      button.addEventListener(
+        "click",
+        () => {
 
-        activeCategory =
-          button.dataset.filter;
+          activeType =
+            button.dataset.filter;
 
-        filterButtons.forEach(btn =>
-          btn.classList.remove("active")
-        );
+          filterButtons.forEach(
+            btn =>
+              btn.classList.remove(
+                "active"
+              )
+          );
 
-        button.classList.add(
-          "active"
-        );
+          button.classList.add(
+            "active"
+          );
 
-        applyFilters();
-      }
-    );
+          applyFilters();
+        }
+      );
 
-  });
+    }
+  );
 
 }
 
@@ -168,51 +217,61 @@ function setupFilters() {
 
 function applyFilters() {
 
-  const filteredPartners =
-    partners.filter(partner => {
+  const filteredItems =
 
-      const categoryMatch =
-        activeCategory === "all"
-        || partner.category === activeCategory;
+    partners.filter(item => {
+
+      const typeMatch =
+
+        activeType === "all"
+
+        ||
+
+        item.entityType ===
+        activeType;
 
       const searchableContent = [
 
-        partner.name,
+        item.name,
 
-        partner.shortDescription,
+        item.category,
 
-        partner.longDescription,
+        item.shortDescription,
 
-        partner.category,
+        item.longDescription,
 
-        ...(partner.tags || [])
+        ...(item.tags || [])
 
       ]
+
         .join(" ")
+
         .toLowerCase();
 
       const textMatch =
+
         searchableContent.includes(
           searchTerm
         );
 
       return (
-        categoryMatch &&
+        typeMatch &&
         textMatch
       );
+
     });
 
   renderPartners(
-    filteredPartners
+    filteredItems
   );
 
   updateResultsCounter(
-    filteredPartners.length
+    filteredItems.length
   );
 }
 
 /* =====================================
-   OPTIONAL RESULTS COUNTER
+   COUNTER
 ===================================== */
 
 function updateResultsCounter(
@@ -227,40 +286,80 @@ function updateResultsCounter(
   if (!counter) return;
 
   counter.textContent =
-    `${count} realtà`;
+
+    `${count} elementi`;
 }
 
 /* =====================================
-   URL HASH SUPPORT
+   HASH SUPPORT
 ===================================== */
 
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
+function openHashPartner() {
 
-    const hash =
-      window.location.hash
-        .replace("#", "");
+  const hash =
 
-    if (!hash) return;
+    window.location.hash
+      .replace("#", "");
 
-    const target =
-      partners.find(
-        p => p.id === hash
+  if (!hash) return;
+
+  const target =
+
+    partners.find(
+      item => item.id === hash
+    );
+
+  if (!target) return;
+
+  setTimeout(() => {
+
+    const button =
+
+      document.querySelector(
+        `[data-partner="${hash}"]`
       );
 
-    if (!target) return;
+    button?.click();
 
-    setTimeout(() => {
+  }, 400);
 
-      const button =
-        document.querySelector(
-          `[data-partner="${hash}"]`
-        );
+}
 
-      button?.click();
+/* =====================================
+   OPTIONAL STATS
+===================================== */
 
-    }, 300);
+export function getNetworkStats() {
 
-  }
-);
+  return {
+
+    total:
+      partners.length,
+
+    organizations:
+
+      partners.filter(
+        item =>
+          item.entityType ===
+          "organization"
+      ).length,
+
+    publications:
+
+      partners.filter(
+        item =>
+          item.entityType ===
+          "publication"
+      ).length,
+
+    videos:
+
+      partners.filter(
+        item =>
+          item.entityType ===
+          "video"
+      ).length
+
+  };
+
+}
