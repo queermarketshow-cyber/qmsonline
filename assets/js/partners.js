@@ -3,8 +3,8 @@ export const partners =
   {
     id: "arci-cassandra",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Arci Cassandra",
 
@@ -33,8 +33,8 @@ export const partners =
   {
     id: "cad-lamara",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "CAD L'Amara",
 
@@ -63,8 +63,8 @@ export const partners =
   {
     id: "potpourri",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Potpourri",
 
@@ -93,8 +93,8 @@ export const partners =
   {
     id: "cummari",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Lə Cummari",
 
@@ -123,8 +123,8 @@ export const partners =
   {
     id: "orda-pride",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Orda Pride",
 
@@ -153,8 +153,8 @@ export const partners =
   {
     id: "officine-mai",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Officine MAI+",
 
@@ -183,8 +183,8 @@ export const partners =
   {
     id: "metanoia",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Metanoia",
 
@@ -213,8 +213,8 @@ export const partners =
   {
     id: "amnesty-lecce",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Amnesty Lecce",
 
@@ -243,8 +243,8 @@ export const partners =
   {
     id: "capriola-festival",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Capriola Festival",
 
@@ -273,8 +273,8 @@ export const partners =
   {
     id: "zei-spazio-sociale",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Zei Spazio Sociale",
 
@@ -303,8 +303,8 @@ export const partners =
   {
     id: "crocevia",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Crocevia Centro Multiculturale",
 
@@ -333,8 +333,8 @@ export const partners =
   {
     id: "officine-cantelmo",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Officine Cantelmo",
 
@@ -363,8 +363,8 @@ export const partners =
   {
     id: "villa-paciugo",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Villa Paciugo",
 
@@ -393,8 +393,8 @@ export const partners =
   {
     id: "fucina-salentina",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Fucina Salentina",
 
@@ -423,8 +423,8 @@ export const partners =
   {
     id: "tagliatelle-stazione-ninfeo",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Tagliatelle Stazione Ninfeo",
 
@@ -453,8 +453,8 @@ export const partners =
   {
     id: "free-home-university",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Free Home University",
 
@@ -483,8 +483,8 @@ export const partners =
   {
     id: "progetto-space",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Progetto Space",
 
@@ -513,8 +513,8 @@ export const partners =
   {
     id: "too-much",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Too Much",
 
@@ -543,8 +543,8 @@ export const partners =
   {
     id: "cinema-elio",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Cinema Elio",
 
@@ -573,8 +573,8 @@ export const partners =
   {
     id: "ecomuseo-palazzo-donno",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Ecomuseo Palazzo Donno",
 
@@ -603,8 +603,8 @@ export const partners =
   {
     id: "tua-tiggiano",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "TUA Tiggiano",
 
@@ -633,8 +633,8 @@ export const partners =
   {
     id: "castello-volante",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Castello Volante",
 
@@ -663,8 +663,8 @@ export const partners =
   {
     id: "cinema-del-reale",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Cinema del Reale",
 
@@ -693,8 +693,8 @@ export const partners =
   {
     id: "big-sur",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Big Sur",
 
@@ -723,8 +723,8 @@ export const partners =
   {
     id: "fuori-binaria",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Fuori Binaria",
 
@@ -753,8 +753,8 @@ export const partners =
   {
     id: "circolo-letterario-beatnik",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "organization",
+    featured: true,
 
     name: "Circolo Letterario Beatnik",
 
@@ -783,8 +783,8 @@ export const partners =
   {
     id: "indecorosa-zine",
 
-    entityType: "collab",
-    featured: false,
+    entityType: "publication",
+    featured: true,
 
     name: "Indecorosa Zine",
 
