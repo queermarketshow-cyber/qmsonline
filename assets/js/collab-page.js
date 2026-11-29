@@ -1,4 +1,4 @@
-import { partners } from "assets/js/partners.js";
+import { partners } from "./partners.js";
 import { initializeModalLinks } from "./collab-modal.js";
 
 /* =====================================

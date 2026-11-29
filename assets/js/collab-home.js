@@ -1,4 +1,4 @@
-import { partners } from "assets/js/partners.js";
+import { partners } from "./partners.js";
 
 /* --------------------
 CONFIG
