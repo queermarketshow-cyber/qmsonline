@@ -1265,7 +1265,6 @@ a.poster:focus-visible .sticker {
   transform: rotate(-2deg);
 }
 
-/* Locandina desktop in alto a destra con ingombro ombre calcolato */
 .featured-event-card .event-poster-media,
 .calendar-event-item .event-poster-media {
   position: absolute;
@@ -1971,6 +1970,104 @@ section#artist3,
   margin-top: 0;
 }
 
+/* ETICHETTE & TAG PUNK (artists.js) */
+.artist-cast-card {
+  position: relative;
+  border: 3px solid #fff;
+  box-shadow: 6px 6px 0 var(--primary-color), 10px 10px 0 #000;
+}
+
+.artist-cast-card:nth-child(even) {
+  box-shadow: 6px 6px 0 var(--accent-pink), 10px 10px 0 #000;
+}
+
+.artist-cast-image {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #070707;
+}
+
+.artist-cast-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.15) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.artist-cast-image .artist-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.22) saturate(1.15);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.artist-cast-card:hover .artist-cover-img,
+.artist-cast-card:focus-visible .artist-cover-img {
+  transform: scale(1.04);
+  filter: contrast(1.32) saturate(1.28);
+}
+
+.artist-cast-info {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.72rem 0.8rem;
+  background: #000;
+  border-top: 3px solid var(--primary-color);
+}
+
+.artist-cast-name {
+  display: block;
+  font-size: clamp(0.82rem, 1.35vw, 0.98rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.artist-cast-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.artist-cast-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.52rem;
+  background: var(--primary-color);
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0 #fff;
+  font-size: 0.64rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+  white-space: nowrap;
+}
+
+.artist-cast-tag:nth-child(even) {
+  background: var(--accent-pink);
+  transform: rotate(1.5deg);
+}
+
 /* ============================================================
    MODALE ARTISTA — STILE ZINE / MANIFESTO QMS
 ============================================================ */
@@ -2218,7 +2315,7 @@ section#artist3,
 }
 
 /* ============================================================
-   PARTNERSHIP / COLLAB
+   PARTNERSHIP / LA RETE QMS — BACHECA PUNK (collab.js)
 ============================================================ */
 
 #partnership {
@@ -2228,81 +2325,359 @@ section#artist3,
   border-top: 2px solid var(--primary-color);
 }
 
-#partnership .collab-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.4rem;
+.network-board-wrapper {
+  max-width: 1240px;
+  margin: 2.2rem auto 0;
+  padding: 0.25rem;
 }
 
-.collab-card {
+.network-board {
   position: relative;
+  width: 100%;
+  min-height: clamp(580px, 82dvh, 820px);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 255, 0.16) 0%, rgba(0, 0, 0, 0.94) 68%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    #060606;
+  border: 4px solid #fff;
+  box-shadow:
+    10px 10px 0 var(--primary-color),
+    18px 18px 0 #000;
+  overflow: hidden;
+}
+
+.board-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.board-connections .connection {
+  fill: none;
+  stroke: rgba(255, 46, 154, 0.42);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  transition:
+    stroke 0.15s ease,
+    stroke-width 0.15s ease,
+    stroke-dasharray 0.15s ease,
+    filter 0.15s ease;
+}
+
+.board-connections .connection.active {
+  stroke: var(--primary-color);
+  stroke-width: 3.5;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 255, 0.85));
+}
+
+.board-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  z-index: 5;
+  width: clamp(112px, 15vw, 172px);
+  aspect-ratio: 1 / 1;
+  padding: 0.85rem;
+  background: var(--primary-color);
+  color: #000;
+  border: 3px solid #000;
+  box-shadow:
+    0 0 0 3px #fff,
+    8px 8px 0 #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.board-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.partner-node {
+  position: absolute;
+  z-index: 6;
+  width: clamp(132px, 16.5vw, 200px);
+  padding: 0.65rem 0.65rem 0.75rem;
+  background: #f5f2ec;
+  color: #000;
+  text-decoration: none;
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 #000;
   display: flex;
   flex-direction: column;
-  text-decoration: none;
-  background: var(--surface-color);
-  color: #fff;
-  border: 3px solid var(--primary-color);
-  box-shadow: 4px 4px 0 #000;
-  border-radius: 6px;
-  overflow: hidden;
-  transform: rotate(-0.8deg);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  gap: 0.35rem;
+  overflow: visible;
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 0.14s ease,
+    border-color 0.14s ease,
+    background-color 0.14s ease;
 }
 
-.collab-card:nth-child(even) {
-  transform: rotate(0.8deg);
-}
-
-.collab-card:hover,
-.collab-card:focus-visible {
-  transform: rotate(0deg) translateY(-3px);
-  box-shadow: 6px 6px 0 var(--primary-color);
-  border-color: #fff;
+.partner-node:hover,
+.partner-node:focus-visible {
+  z-index: 25;
+  background: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 8px 8px 0 var(--primary-color), 13px 13px 0 #000;
   outline: none;
 }
 
-.collab-card img,
-.collab-card .ig-thumb {
+.partner-node .tape {
+  position: relative;
+  width: 54px;
+  height: 15px;
+  margin: -15px auto 0.2rem;
+  background: rgba(255, 255, 255, 0.78);
+  border-left: 1px dashed rgba(0, 0, 0, 0.35);
+  border-right: 1px dashed rgba(0, 0, 0, 0.35);
+  border-top: 1px solid rgba(0, 0, 0, 0.16);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.partner-node:nth-child(even) .tape {
+  background: rgba(255, 0, 255, 0.34);
+  transform: rotate(3.5deg);
+}
+
+.partner-node img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   display: block;
-  background: var(--surface-elevated);
-  border-bottom: 2px solid var(--primary-color);
+  border: 2px solid #000;
+  background: #111;
+  filter: contrast(1.2) saturate(1.15);
 }
 
-.collab-meta {
-  padding: 0.9rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  background: #000;
-  flex: 1;
+.partner-category {
+  align-self: flex-start;
+  padding: 0.2rem 0.48rem;
+  background: var(--primary-color);
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0 #000;
+  font-size: 0.58rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
 }
 
-.collab-meta h3 {
+.partner-node h3 {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.partner-node > p {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #181818;
+}
+
+.node-tooltip {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) rotate(-1deg);
+  width: 230px;
+  padding: 0.75rem 0.8rem;
+  background: #000;
+  color: #fff;
+  border: 3px solid var(--primary-color);
+  box-shadow: 6px 6px 0 #fff;
+  z-index: 35;
+  pointer-events: none;
+  text-align: left;
+}
+
+.partner-node:hover .node-tooltip,
+.partner-node:focus-visible .node-tooltip {
+  display: block;
+}
+
+.node-tooltip strong {
+  display: block;
+  font-size: 0.8rem;
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #fff;
-  line-height: 1.25;
+  color: var(--primary-color);
 }
 
-.collab-meta span {
+.node-tooltip span {
   display: inline-block;
-  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.12rem 0.4rem;
+  background: var(--accent-pink);
+  color: #000;
+  font-size: 0.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.node-tooltip p {
+  margin: 0.45rem 0;
   font-size: 0.7rem;
-  font-weight: 800;
+  line-height: 1.35;
+  color: var(--secondary-color);
+}
+
+.node-tooltip small {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  color: var(--primary-color);
+}
+
+.post-it {
+  position: absolute;
+  z-index: 3;
+  padding: 0.38rem 0.65rem;
+  background: var(--accent-pink);
   color: #000;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+
+.post-it:nth-of-type(even) {
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--primary-color);
+}
+
+.stamp {
+  position: absolute;
+  z-index: 4;
+  padding: 0.28rem 0.65rem;
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--primary-color);
+  border: 3px double var(--primary-color);
+  outline: 2px solid rgba(255, 255, 255, 0.22);
+  outline-offset: -5px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stamp:nth-of-type(odd) {
+  color: var(--accent-pink);
+  border-color: var(--accent-pink);
+}
+
+.network-cta {
+  max-width: 780px;
+  margin: 2.25rem auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.network-cta p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.btn-network {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.6rem;
   background: var(--primary-color);
-  padding: 0.2rem 0.5rem;
-  border-radius: 3px;
+  color: #000;
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0 #fff, 9px 9px 0 #000;
+  font-weight: 900;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-network:hover,
+.btn-network:focus-visible {
+  background: var(--accent-pink);
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 6px 6px 0 #fff, 11px 11px 0 var(--primary-color);
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .network-board {
+    min-height: 700px;
+    box-shadow: 6px 6px 0 var(--primary-color);
+  }
+
+  .partner-node {
+    width: 112px;
+    padding: 0.45rem 0.5rem 0.55rem;
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .partner-node .tape {
+    width: 38px;
+    height: 11px;
+    margin-top: -11px;
+  }
+
+  .partner-node > p,
+  .node-tooltip {
+    display: none !important;
+  }
+
+  .stamp {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
 }
 
 /* ============================================================
@@ -3330,58 +3705,44 @@ a.sost-card.sost-cta:focus-visible {
 * {
   scrollbar-width: none;
 }
-/* =====================================================
-   QMS · FILM GRAIN DEFINITIVO
-===================================================== */
 
-/* superfici che devono sembrare carta */
+/* ============================================================
+   QMS · FILM GRAIN & STRAPPI
+============================================================ */
 
 .eventi-hero,
 .archive-hero,
 .manifesto-container,
 .qms-sostienici-section,
-.contact-section{
-    position:relative;
-    isolation:isolate;
+.contact-section {
+  position: relative;
+  isolation: isolate;
 }
-
-/* grain */
 
 .eventi-hero::before,
 .archive-hero::before,
 .manifesto-container::before,
 .qms-sostienici-section::before,
-.contact-section::before{
-    content:"";
-
-    position:absolute;
-    inset:0;
-
-    pointer-events:none;
-
-    z-index:0;
-
-    background:url("images/film-grain.png") repeat;
-    background-size:300px auto;
-
-    opacity:.18;
-
-    mix-blend-mode:screen;
+.contact-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("images/film-grain.png") repeat;
+  background-size: 300px auto;
+  opacity: 0.18;
+  mix-blend-mode: screen;
 }
-
-/* contenuti sopra il grain */
 
 .eventi-hero > *,
 .archive-hero > *,
 .manifesto-container > *,
 .qms-sostienici-section > *,
-.contact-section > *{
-    position:relative;
-    z-index:1;
+.contact-section > * {
+  position: relative;
+  z-index: 1;
 }
-/* ---------------------------------
-   STRUTTURA SEZIONI
---------------------------------- */
 
 .scroll-section,
 .manifesto-section,
@@ -3395,9 +3756,9 @@ a.sost-card.sost-cta:focus-visible {
 .qms-archive-page,
 #manifesto-extended,
 #sostienici-dettagli,
-#archivio{
-    position:relative;
-    overflow:hidden;
+#archivio {
+  position: relative;
+  overflow: hidden;
 }
 
 .scroll-section > *,
@@ -3412,200 +3773,146 @@ a.sost-card.sost-cta:focus-visible {
 .qms-archive-page > *,
 #manifesto-extended > *,
 #sostienici-dettagli > *,
-#archivio > *{
-    position:relative;
-    z-index:2;
+#archivio > * {
+  position: relative;
+  z-index: 2;
 }
 
-/* ---------------------------------
-   WRAPPER STRAPPI
---------------------------------- */
-
-.section-tears{
-    position:absolute;
-    inset:0;
-
-    overflow:visible;
-
-    pointer-events:none;
-    z-index:1;
+.section-tears {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* ---------------------------------
-   STRAPPI BASE
---------------------------------- */
-
-.tear{
-    position:absolute;
-    display:block;
-
-    background-repeat:no-repeat;
-    background-position:center;
-    background-size:contain;
-
-    pointer-events:none;
+.tear {
+  position: absolute;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
 }
-
-/* ---------------------------------
-   STRAPPI ORIZZONTALI
---------------------------------- */
 
 .tear-top,
-.tear-bottom{
-    width:105%;
-    left:-2.5%;
-
-    aspect-ratio:10 / 1;
-
-    height:auto;
+.tear-bottom {
+  width: 105%;
+  left: -2.5%;
+  aspect-ratio: 10 / 1;
+  height: auto;
 }
-
-/* ---------------------------------
-   STRAPPI VERTICALI
---------------------------------- */
 
 .tear-left,
-.tear-right{
-    height:105%;
-    top:-2.5%;
-
-    aspect-ratio:1 / 10;
-
-    width:auto;
+.tear-right {
+  height: 105%;
+  top: -2.5%;
+  aspect-ratio: 1 / 10;
+  width: auto;
 }
 
-/* ---------------------------------
-   POSIZIONI
---------------------------------- */
-
-.tear-top{
-    top:-1rem;
-    transform:rotate(-2deg);
+.tear-top {
+  top: -1rem;
+  transform: rotate(-2deg);
 }
 
-.tear-bottom{
-    bottom:-1rem;
-    transform:rotate(2deg);
+.tear-bottom {
+  bottom: -1rem;
+  transform: rotate(2deg);
 }
 
-.tear-left{
-    left:-2rem;
+.tear-left {
+  left: -2rem;
 }
 
-.tear-right{
-    right:-2rem;
+.tear-right {
+  right: -2rem;
 }
-
-/* ---------------------------------
-   ASSET ORIZZONTALI
---------------------------------- */
 
 .tear-top.tear-foto,
-.tear-bottom.tear-foto{
-    background-image:url("images/strappo_foto_h.png");
+.tear-bottom.tear-foto {
+  background-image: url("images/strappo_foto_h.png");
 }
 
 .tear-top.tear-sporco,
-.tear-bottom.tear-sporco{
-    background-image:url("images/strappo_sporco_h.png");
+.tear-bottom.tear-sporco {
+  background-image: url("images/strappo_sporco_h.png");
 }
 
 .tear-top.tear-nero,
-.tear-bottom.tear-nero{
-    background-image:url("images/strappo_nero_h.png");
+.tear-bottom.tear-nero {
+  background-image: url("images/strappo_nero_h.png");
 }
 
-/* ---------------------------------
-   ASSET VERTICALI
---------------------------------- */
-
 .tear-left.tear-foto,
-.tear-right.tear-foto{
-    background-image:url("images/strappo_foto_v.png");
+.tear-right.tear-foto {
+  background-image: url("images/strappo_foto_v.png");
 }
 
 .tear-left.tear-sporco,
-.tear-right.tear-sporco{
-    background-image:url("images/strappo_sporco_v.png");
+.tear-right.tear-sporco {
+  background-image: url("images/strappo_sporco_v.png");
 }
 
 .tear-left.tear-nero,
-.tear-right.tear-nero{
-    background-image:url("images/strappo_nero_v.png");
+.tear-right.tear-nero {
+  background-image: url("images/strappo_nero_v.png");
 }
 
-/* ---------------------------------
-   VARIANTI DIMENSIONE
---------------------------------- */
-
-.tear-wide{
-    width:115%;
+.tear-wide {
+  width: 115%;
 }
 
-.tear-large{
-    width:90%;
+.tear-large {
+  width: 90%;
 }
 
-.tear-small{
-    width:65%;
+.tear-small {
+  width: 65%;
 }
 
-.tear-tall{
-    height:115%;
+.tear-tall {
+  height: 115%;
 }
 
-.tear-mid{
-    height:80%;
+.tear-mid {
+  height: 80%;
 }
 
-.tear-short{
-    height:55%;
+.tear-short {
+  height: 55%;
 }
 
-/* ---------------------------------
-   OPACITÀ
---------------------------------- */
-
-.tear-foto{
-    opacity:.6;
+.tear-foto {
+  opacity: 0.6;
 }
 
-.tear-sporco{
-    opacity:.45;
+.tear-sporco {
+  opacity: 0.45;
 }
 
-.tear-nero{
-    opacity:.75;
+.tear-nero {
+  opacity: 0.75;
 }
 
-/* ---------------------------------
-   VARIAZIONI ORGANICHE
---------------------------------- */
-
-.section-tears .tear:nth-child(1){
-    filter:contrast(105%);
+.section-tears .tear:nth-child(1) {
+  filter: contrast(105%);
 }
 
-.section-tears .tear:nth-child(2){
-    filter:contrast(115%);
+.section-tears .tear:nth-child(2) {
+  filter: contrast(115%);
 }
 
-/* ---------------------------------
-   MOBILE
---------------------------------- */
-
-@media (max-width:768px){
-
-    .tear-top,
-    .tear-bottom{
-        width:115%;
-        left:-7.5%;
-    }
-
+@media (max-width: 768px) {
+  .tear-top,
+  .tear-bottom {
+    width: 115%;
+    left: -7.5%;
+  }
 }
+
 /* ============================================================
    LA RETE QMS — PAGINA DEDICATA (collab.html)
-   Comunica con collab-page.js + collab-modal.js
 ============================================================ */
 
 body.collab-page {
@@ -3617,7 +3924,6 @@ body.collab-page {
   min-height: 100dvh;
 }
 
-/* TORNA ALLA HOME */
 .collab-back {
   max-width: 1240px;
   margin: 0 auto;
@@ -3659,7 +3965,6 @@ body.collab-page {
   outline: none;
 }
 
-/* HERO */
 .collab-hero {
   position: relative;
   max-width: 1240px;
@@ -3714,7 +4019,6 @@ body.collab-page {
   font-weight: 700;
 }
 
-/* BARRA RICERCA E FILTRI */
 .collab-controls {
   border-top: 3px solid var(--primary-color);
   border-bottom: 3px solid var(--primary-color);
@@ -3828,7 +4132,6 @@ body.collab-page {
   transform: rotate(1.5deg);
 }
 
-/* GRIGLIA ARCHIVIO */
 .collab-archive {
   max-width: 1240px;
   margin: 0 auto;
@@ -3841,7 +4144,6 @@ body.collab-page {
   gap: 2rem 1.65rem;
 }
 
-/* CARD RITAGLIO PUNK CON SCOTCH */
 .collab-page .collab-card {
   position: relative;
   display: flex;
@@ -3872,7 +4174,6 @@ body.collab-page {
   transform: rotate(-0.4deg);
 }
 
-/* STRISCIA SCOTCH SOPRA LA CARD */
 .collab-page .collab-card::before {
   content: "";
   position: absolute;
@@ -3906,7 +4207,6 @@ body.collab-page {
   z-index: 10;
 }
 
-/* IMMAGINE CARD */
 .collab-card-image {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -3929,7 +4229,6 @@ body.collab-page {
   filter: contrast(1.32) saturate(1.28);
 }
 
-/* CONTENUTO CARD */
 .collab-card-content {
   display: flex;
   flex-direction: column;
@@ -3977,7 +4276,6 @@ body.collab-page {
   line-height: 1.48;
 }
 
-/* TAGS */
 .collab-card-tags {
   display: flex;
   flex-wrap: wrap;
@@ -3999,7 +4297,6 @@ body.collab-page {
   line-height: 1.1;
 }
 
-/* CTA CARD (collab-page.js contiene già "Esplora →") */
 .collab-open {
   margin-top: auto;
   display: inline-flex;
@@ -4033,7 +4330,6 @@ body.collab-page {
   outline: none;
 }
 
-/* FOOTER CTA */
 .collab-footer-cta {
   border-top: 3px solid var(--primary-color);
   background: #080808;
@@ -4145,7 +4441,6 @@ body.collab-page {
   outline: none;
 }
 
-/* DETTAGLIO SCHEDA DENTRO #modal-body */
 .partner-detail {
   display: flex;
   flex-direction: column;
@@ -4288,7 +4583,6 @@ body.collab-page {
   font-size: 1rem;
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
   .collab-results {
     margin-left: 0;
@@ -4322,472 +4616,5 @@ body.collab-page {
   .collab-footer-content {
     padding: 1.65rem 1.25rem;
     transform: none;
-  }
-}
-/* ============================================================
-   ARTISTE — ETICHETTE & TAG PUNK (artists.js)
-============================================================ */
-
-.artist-cast-card {
-  position: relative;
-  border: 3px solid #fff;
-  box-shadow: 6px 6px 0 var(--primary-color), 10px 10px 0 #000;
-}
-
-.artist-cast-card:nth-child(even) {
-  box-shadow: 6px 6px 0 var(--accent-pink), 10px 10px 0 #000;
-}
-
-.artist-cast-image {
-  position: relative;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  background: #070707;
-}
-
-.artist-cast-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.15) 45%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-.artist-cast-image .artist-cover-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: contrast(1.22) saturate(1.15);
-  transition: transform 0.18s ease, filter 0.18s ease;
-}
-
-.artist-cast-card:hover .artist-cover-img,
-.artist-cast-card:focus-visible .artist-cover-img {
-  transform: scale(1.04);
-  filter: contrast(1.32) saturate(1.28);
-}
-
-.artist-cast-info {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.72rem 0.8rem;
-  background: #000;
-  border-top: 3px solid var(--primary-color);
-}
-
-.artist-cast-name {
-  display: block;
-  font-size: clamp(0.82rem, 1.35vw, 0.98rem);
-  font-weight: 900;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #fff;
-  text-shadow: 2px 2px 0 #000;
-}
-
-.artist-cast-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.artist-cast-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.24rem 0.52rem;
-  background: var(--primary-color);
-  color: #000;
-  border: 2px solid #000;
-  box-shadow: 2px 2px 0 #fff;
-  font-size: 0.64rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  transform: rotate(-1.5deg);
-  white-space: nowrap;
-}
-
-.artist-cast-tag:nth-child(even) {
-  background: var(--accent-pink);
-  transform: rotate(1.5deg);
-}
-
-/* ============================================================
-   PARTNERSHIP / LA RETE QMS — BACHECA PUNK (collab.js)
-============================================================ */
-
-.network-board-wrapper {
-  max-width: 1240px;
-  margin: 2.2rem auto 0;
-  padding: 0.25rem;
-}
-
-.network-board {
-  position: relative;
-  width: 100%;
-  min-height: clamp(580px, 82dvh, 820px);
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 0, 255, 0.16) 0%, rgba(0, 0, 0, 0.94) 68%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.025) 0,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px,
-      transparent 28px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 0,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px,
-      transparent 28px
-    ),
-    #060606;
-  border: 4px solid #fff;
-  box-shadow:
-    10px 10px 0 var(--primary-color),
-    18px 18px 0 #000;
-  overflow: hidden;
-}
-
-/* FILI / CONNESSIONI SVG */
-.board-connections {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.board-connections .connection {
-  fill: none;
-  stroke: rgba(255, 46, 154, 0.42);
-  stroke-width: 2;
-  stroke-dasharray: 5 5;
-  transition:
-    stroke 0.15s ease,
-    stroke-width 0.15s ease,
-    stroke-dasharray 0.15s ease,
-    filter 0.15s ease;
-}
-
-.board-connections .connection.active {
-  stroke: var(--primary-color);
-  stroke-width: 3.5;
-  stroke-dasharray: none;
-  filter: drop-shadow(0 0 6px rgba(255, 0, 255, 0.85));
-}
-
-/* CENTRO BACHECA */
-.board-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-3deg);
-  z-index: 5;
-  width: clamp(112px, 15vw, 172px);
-  aspect-ratio: 1 / 1;
-  padding: 0.85rem;
-  background: var(--primary-color);
-  color: #000;
-  border: 3px solid #000;
-  box-shadow:
-    0 0 0 3px #fff,
-    8px 8px 0 #000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.board-center img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-/* NODI / RITAGLI ZINE CON SCOTCH */
-.partner-node {
-  position: absolute;
-  z-index: 6;
-  width: clamp(132px, 16.5vw, 200px);
-  padding: 0.65rem 0.65rem 0.75rem;
-  background: #f5f2ec;
-  color: #000;
-  text-decoration: none;
-  border: 3px solid #000;
-  box-shadow: 6px 6px 0 #000;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  overflow: visible;
-  transition:
-    transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1),
-    box-shadow 0.14s ease,
-    border-color 0.14s ease,
-    background-color 0.14s ease;
-}
-
-.partner-node:hover,
-.partner-node:focus-visible {
-  z-index: 25;
-  background: #fff;
-  border-color: var(--primary-color);
-  box-shadow: 8px 8px 0 var(--primary-color), 13px 13px 0 #000;
-  outline: none;
-}
-
-/* SCOTCH IN CIMA */
-.partner-node .tape {
-  position: relative;
-  width: 54px;
-  height: 15px;
-  margin: -15px auto 0.2rem;
-  background: rgba(255, 255, 255, 0.78);
-  border-left: 1px dashed rgba(0, 0, 0, 0.35);
-  border-right: 1px dashed rgba(0, 0, 0, 0.35);
-  border-top: 1px solid rgba(0, 0, 0, 0.16);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.16);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
-  transform: rotate(-3deg);
-  pointer-events: none;
-}
-
-.partner-node:nth-child(even) .tape {
-  background: rgba(255, 0, 255, 0.34);
-  transform: rotate(3.5deg);
-}
-
-.partner-node img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  display: block;
-  border: 2px solid #000;
-  background: #111;
-  filter: contrast(1.2) saturate(1.15);
-}
-
-.partner-category {
-  align-self: flex-start;
-  padding: 0.2rem 0.48rem;
-  background: var(--primary-color);
-  color: #000;
-  border: 2px solid #000;
-  box-shadow: 2px 2px 0 #000;
-  font-size: 0.58rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transform: rotate(-2deg);
-}
-
-.partner-node h3 {
-  margin: 0.1rem 0 0;
-  font-size: 0.78rem;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #000;
-}
-
-.partner-node > p {
-  margin: 0;
-  font-size: 0.67rem;
-  font-weight: 600;
-  line-height: 1.28;
-  color: #181818;
-}
-
-/* TOOLTIP PUNK */
-.node-tooltip {
-  display: none;
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 12px);
-  transform: translateX(-50%) rotate(-1deg);
-  width: 230px;
-  padding: 0.75rem 0.8rem;
-  background: #000;
-  color: #fff;
-  border: 3px solid var(--primary-color);
-  box-shadow: 6px 6px 0 #fff;
-  z-index: 35;
-  pointer-events: none;
-  text-align: left;
-}
-
-.partner-node:hover .node-tooltip,
-.partner-node:focus-visible .node-tooltip {
-  display: block;
-}
-
-.node-tooltip strong {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--primary-color);
-}
-
-.node-tooltip span {
-  display: inline-block;
-  margin-top: 0.25rem;
-  padding: 0.12rem 0.4rem;
-  background: var(--accent-pink);
-  color: #000;
-  font-size: 0.6rem;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
-.node-tooltip p {
-  margin: 0.45rem 0;
-  font-size: 0.7rem;
-  line-height: 1.35;
-  color: var(--secondary-color);
-}
-
-.node-tooltip small {
-  display: block;
-  font-size: 0.66rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary-color);
-}
-
-/* POST-IT PUNK */
-.post-it {
-  position: absolute;
-  z-index: 3;
-  padding: 0.38rem 0.65rem;
-  background: var(--accent-pink);
-  color: #000;
-  border: 2px solid #000;
-  box-shadow: 4px 4px 0 #000;
-  font-size: 0.68rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  pointer-events: none;
-  user-select: none;
-}
-
-.post-it:nth-of-type(even) {
-  background: #fff;
-  box-shadow: 4px 4px 0 var(--primary-color);
-}
-
-/* STAMPS / TIMBRI FANZINE */
-.stamp {
-  position: absolute;
-  z-index: 4;
-  padding: 0.28rem 0.65rem;
-  background: rgba(0, 0, 0, 0.72);
-  color: var(--primary-color);
-  border: 3px double var(--primary-color);
-  outline: 2px solid rgba(255, 255, 255, 0.22);
-  outline-offset: -5px;
-  font-size: 0.76rem;
-  font-weight: 900;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  opacity: 0.85;
-  pointer-events: none;
-  user-select: none;
-}
-
-.stamp:nth-of-type(odd) {
-  color: var(--accent-pink);
-  border-color: var(--accent-pink);
-}
-
-/* CTA RETE */
-.network-cta {
-  max-width: 780px;
-  margin: 2.25rem auto 0;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.1rem;
-}
-
-.network-cta p {
-  margin: 0;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-.btn-network {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.9rem 1.6rem;
-  background: var(--primary-color);
-  color: #000;
-  border: 3px solid #000;
-  box-shadow: 5px 5px 0 #fff, 9px 9px 0 #000;
-  font-weight: 900;
-  font-size: 0.86rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transform: rotate(-2deg);
-  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.btn-network:hover,
-.btn-network:focus-visible {
-  background: var(--accent-pink);
-  transform: rotate(0deg) translateY(-2px);
-  box-shadow: 6px 6px 0 #fff, 11px 11px 0 var(--primary-color);
-  outline: none;
-}
-
-@media (max-width: 768px) {
-  .network-board {
-    min-height: 700px;
-    box-shadow: 6px 6px 0 var(--primary-color);
-  }
-
-  .partner-node {
-    width: 112px;
-    padding: 0.45rem 0.5rem 0.55rem;
-    box-shadow: 4px 4px 0 #000;
-  }
-
-  .partner-node .tape {
-    width: 38px;
-    height: 11px;
-    margin-top: -11px;
-  }
-
-  .partner-node > p,
-  .node-tooltip {
-    display: none !important;
-  }
-
-  .stamp {
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
   }
 }
