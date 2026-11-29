@@ -3908,3 +3908,92 @@ a.sost-card.sost-cta:focus-visible {
   }
 
 }
+/* ==================================================
+   ARTIST LABELS
+   HOME + ARTISTE
+================================================== */
+
+.artist-category,
+.artist-card-category,
+.artist-label{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  width:max-content;
+
+  padding:
+    .45rem
+    .8rem;
+
+  background:#f6f6f6;
+
+  border:
+    1px solid rgba(0,0,0,.12);
+
+  color:#666;
+
+  font-size:.68rem;
+
+  font-weight:700;
+
+  letter-spacing:.12em;
+
+  line-height:1;
+
+  text-transform:uppercase;
+
+  white-space:nowrap;
+}
+
+/* hover card artiste */
+
+.artist-card:hover
+.artist-category,
+
+.artist-card:hover
+.artist-card-category,
+
+.artist-card:hover
+.artist-label{
+
+  border-color:var(--pink);
+
+  color:var(--pink);
+}
+
+/* tags artiste */
+
+.artist-tags{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:.45rem;
+}
+
+.artist-tags span{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  padding:
+    .35rem
+    .65rem;
+
+  background:#f3f3f3;
+
+  border:
+    1px solid rgba(0,0,0,.08);
+
+  color:#666;
+
+  font-size:.72rem;
+
+  line-height:1;
+}
