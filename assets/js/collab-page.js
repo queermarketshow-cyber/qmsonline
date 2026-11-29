@@ -1,5 +1,11 @@
-import { partners } from "./partners.js";
 import { initializeModalLinks } from "./collab-modal.js";
+
+/* =====================================
+   CONFIG
+===================================== */
+
+const DATA_URL =
+  "collab.json";
 
 /* =====================================
    ELEMENTS
@@ -18,6 +24,8 @@ const filterButtons =
    STATE
 ===================================== */
 
+let partners = [];
+
 let activeType = "all";
 let searchTerm = "";
 
@@ -27,20 +35,58 @@ let searchTerm = "";
 
 document.addEventListener(
   "DOMContentLoaded",
-  () => {
+  async () => {
 
-    renderPartners(partners);
+    try {
 
-    setupFilters();
-    setupSearch();
+      partners =
+        await loadPartners();
 
-    updateResultsCounter(
-      partners.length
-    );
+      renderPartners(
+        partners
+      );
 
-    openHashPartner();
+      setupFilters();
+      setupSearch();
+
+      updateResultsCounter(
+        partners.length
+      );
+
+      openHashPartner();
+
+    } catch (error) {
+
+      console.error(
+        "Errore caricamento rete:",
+        error
+      );
+
+    }
+
   }
 );
+
+/* =====================================
+   LOAD JSON
+===================================== */
+
+async function loadPartners() {
+
+  const response =
+    await fetch(DATA_URL);
+
+  if (!response.ok) {
+
+    throw new Error(
+      `HTTP ${response.status}`
+    );
+
+  }
+
+  return await response.json();
+
+}
 
 /* =====================================
    RENDER
@@ -51,12 +97,14 @@ function renderPartners(list) {
   if (!grid) return;
 
   grid.innerHTML =
-
     list
       .map(createCard)
       .join("");
 
-  initializeModalLinks();
+  initializeModalLinks(
+    partners
+  );
+
 }
 
 /* =====================================
@@ -65,7 +113,9 @@ function renderPartners(list) {
 
 function getEntityLabel(item) {
 
-  switch (item.entityType) {
+  switch (
+    item.entityType
+  ) {
 
     case "publication":
       return "PUBBLICAZIONE";
@@ -73,17 +123,15 @@ function getEntityLabel(item) {
     case "video":
       return "VIDEO";
 
-    case "project":
-      return "PROGETTO";
-
     default:
       return item.category;
+
   }
 
 }
 
 /* =====================================
-   CARD TEMPLATE
+   CARD
 ===================================== */
 
 function createCard(item) {
@@ -107,7 +155,9 @@ function createCard(item) {
 
       </div>
 
-      <div class="collab-card-content">
+      <div
+        class="collab-card-content"
+      >
 
         <span
           class="collab-card-category"
@@ -125,14 +175,19 @@ function createCard(item) {
           ${item.shortDescription}
         </p>
 
-        <div class="collab-card-tags">
+        <div
+          class="collab-card-tags"
+        >
 
           ${(item.tags || [])
+
             .slice(0, 3)
+
             .map(
               tag =>
                 `<span>${tag}</span>`
             )
+
             .join("")}
 
         </div>
@@ -142,7 +197,9 @@ function createCard(item) {
           data-partner="${item.id}"
           aria-label="Apri scheda ${item.name}"
         >
+
           Esplora →
+
         </button>
 
       </div>
@@ -150,6 +207,7 @@ function createCard(item) {
     </article>
 
   `;
+
 }
 
 /* =====================================
@@ -162,10 +220,11 @@ function setupSearch() {
 
   searchInput.addEventListener(
     "input",
-    e => {
+    event => {
 
       searchTerm =
-        e.target.value
+
+        event.target.value
           .trim()
           .toLowerCase();
 
@@ -173,6 +232,7 @@ function setupSearch() {
 
     }
   );
+
 }
 
 /* =====================================
@@ -203,6 +263,7 @@ function setupFilters() {
           );
 
           applyFilters();
+
         }
       );
 
@@ -268,6 +329,7 @@ function applyFilters() {
   updateResultsCounter(
     filteredItems.length
   );
+
 }
 
 /* =====================================
@@ -286,8 +348,8 @@ function updateResultsCounter(
   if (!counter) return;
 
   counter.textContent =
-
     `${count} elementi`;
+
 }
 
 /* =====================================
@@ -326,7 +388,7 @@ function openHashPartner() {
 }
 
 /* =====================================
-   OPTIONAL STATS
+   STATS
 ===================================== */
 
 export function getNetworkStats() {

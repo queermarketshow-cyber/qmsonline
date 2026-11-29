@@ -1,8 +1,9 @@
-import { partners } from "./partners.js";
-
 /* --------------------
 CONFIG
 -------------------- */
+
+const DATA_URL =
+  "collab.json";
 
 const VISIBLE_PARTNERS = 12;
 
@@ -41,68 +42,81 @@ const slots = [
 ];
 
 /* --------------------
-SESSION RANDOM
--------------------- */
-
-let randomPartners;
-
-const cachedPartners =
-  sessionStorage.getItem(
-    "qms-random-network"
-  );
-
-if (cachedPartners) {
-
-  randomPartners =
-    JSON.parse(cachedPartners);
-
-} else {
-
-  randomPartners =
-
-    partners
-
-      .filter(
-        item => item.featured
-      )
-
-      .sort(
-        () => Math.random() - 0.5
-      )
-
-      .slice(
-        0,
-        VISIBLE_PARTNERS
-      );
-
-  sessionStorage.setItem(
-    "qms-random-network",
-    JSON.stringify(randomPartners)
-  );
-}
-
-/* --------------------
-BUILD
+INIT
 -------------------- */
 
 window.addEventListener(
-  "load",
-  buildBoard
-);
-
-window.addEventListener(
-  "resize",
-  debounce(
-    buildBoard,
-    300
-  )
+  "DOMContentLoaded",
+  initNetwork
 );
 
 /* --------------------
 MAIN
 -------------------- */
 
-function buildBoard() {
+async function initNetwork() {
+
+  if (!board || !svg || !center) {
+    console.warn(
+      "QMS Network: elementi mancanti"
+    );
+    return;
+  }
+
+  try {
+
+    const partners =
+      await loadPartners();
+
+    buildBoard(partners);
+
+    window.addEventListener(
+      "resize",
+      debounce(
+        () => buildBoard(partners),
+        300
+      )
+    );
+
+  } catch (error) {
+
+    console.error(
+      "Errore caricamento partners:",
+      error
+    );
+
+  }
+
+}
+
+/* --------------------
+LOAD JSON
+-------------------- */
+
+async function loadPartners() {
+
+  const response =
+    await fetch(DATA_URL);
+
+  if (!response.ok) {
+
+    throw new Error(
+      `HTTP ${response.status}`
+    );
+
+  }
+
+  return await response.json();
+
+}
+
+/* --------------------
+BUILD
+-------------------- */
+
+function buildBoard(
+  partners
+) {
 
   document
     .querySelectorAll(
@@ -114,38 +128,82 @@ function buildBoard() {
 
   svg.innerHTML = "";
 
-  const shuffled =
+  const randomPartners =
+    getRandomItems(
+      partners
+    );
 
+  const shuffledSlots =
     [...slots]
-
       .sort(
-        () => Math.random() - 0.5
+        () =>
+          Math.random() - 0.5
       );
 
   randomPartners.forEach(
-
     (partner, index) => {
-
-      const slot =
-        shuffled[index];
 
       createPartner(
         partner,
-        slot
+        shuffledSlots[index]
       );
 
     }
-
   );
 
   createPostIts();
   createStamps();
 
-  setupCenterHover();
 }
 
 /* --------------------
-PARTNER
+RANDOM
+-------------------- */
+
+function getRandomItems(
+  partners
+) {
+
+  const cached =
+    sessionStorage.getItem(
+      "qms-random-network"
+    );
+
+  if (cached) {
+
+    return JSON.parse(cached);
+
+  }
+
+  const selected =
+    [...partners]
+
+      .filter(
+        item =>
+          item.featured === true
+      )
+
+      .sort(
+        () =>
+          Math.random() - 0.5
+      )
+
+      .slice(
+        0,
+        VISIBLE_PARTNERS
+      );
+
+  sessionStorage.setItem(
+    "qms-random-network",
+    JSON.stringify(selected)
+  );
+
+  return selected;
+
+}
+
+/* --------------------
+NODE
 -------------------- */
 
 function createPartner(
@@ -165,7 +223,7 @@ function createPartner(
   node.dataset.partner =
     partner.id;
 
-  const rotate =
+  const rotation =
     random(-8, 8);
 
   node.style.left =
@@ -175,7 +233,7 @@ function createPartner(
     `${slot.y}%`;
 
   node.style.transform =
-    `translate(-50%,-50%) rotate(${rotate}deg)`;
+    `translate(-50%,-50%) rotate(${rotation}deg)`;
 
   node.innerHTML = `
 
@@ -189,9 +247,7 @@ function createPartner(
 
     <span class="partner-category">
 
-      ${getEntityLabel(
-        partner
-      )}
+      ${getEntityLabel(partner)}
 
     </span>
 
@@ -210,21 +266,15 @@ function createPartner(
       </strong>
 
       <span>
-
         ${partner.category}
-
       </span>
 
       <p>
-
         ${partner.shortDescription}
-
       </p>
 
       <small>
-
         Apri scheda →
-
       </small>
 
     </div>
@@ -247,10 +297,36 @@ function createPartner(
     );
 
   }, 10);
+
 }
 
 /* --------------------
-CONNECTION
+LABELS
+-------------------- */
+
+function getEntityLabel(
+  item
+) {
+
+  switch (
+    item.entityType
+  ) {
+
+    case "publication":
+      return "PUBBLICAZIONE";
+
+    case "video":
+      return "VIDEO";
+
+    default:
+      return item.category;
+
+  }
+
+}
+
+/* --------------------
+CONNECTIONS
 -------------------- */
 
 function drawConnection(
@@ -312,19 +388,20 @@ function drawConnection(
   path.setAttribute(
     "d",
     `
-      M ${x1} ${y1}
-      Q ${curveX} ${curveY}
-      ${x2} ${y2}
+    M ${x1} ${y1}
+    Q ${curveX} ${curveY}
+    ${x2} ${y2}
     `
   );
 
   svg.appendChild(path);
 
   return path;
+
 }
 
 /* --------------------
-CARD HOVER
+HOVER
 -------------------- */
 
 function setupNodeHover(
@@ -353,55 +430,11 @@ function setupNodeHover(
 
     }
   );
+
 }
 
 /* --------------------
-CENTER HOVER
--------------------- */
-
-function setupCenterHover() {
-
-  center.addEventListener(
-    "mouseenter",
-    activateNetwork
-  );
-
-  center.addEventListener(
-    "mouseleave",
-    deactivateNetwork
-  );
-}
-
-function activateNetwork() {
-
-  document
-    .querySelectorAll(
-      ".connection"
-    )
-    .forEach(
-      line =>
-        line.classList.add(
-          "active"
-        )
-    );
-}
-
-function deactivateNetwork() {
-
-  document
-    .querySelectorAll(
-      ".connection"
-    )
-    .forEach(
-      line =>
-        line.classList.remove(
-          "active"
-        )
-    );
-}
-
-/* --------------------
-POST IT
+POST-IT
 -------------------- */
 
 function createPostIts() {
@@ -410,16 +443,12 @@ function createPostIts() {
 
     "QUEER",
     "COMMUNITY",
+    "ART",
     "CARE",
     "DIY",
-
-    "ART",
-    "MUTUALISM",
     "RESIST",
-    "LOVE",
-
-    "NETWORK",
-    "SOLIDARITY"
+    "MUTUALISM",
+    "LOVE"
 
   ];
 
@@ -446,13 +475,15 @@ function createPostIts() {
       random(10, 90) + "%";
 
     post.style.top =
-      random(8, 90) + "%";
+      random(10, 90) + "%";
 
     post.style.transform =
-      `rotate(${random(-14, 14)}deg)`;
+      `rotate(${random(-12,12)}deg)`;
 
     board.appendChild(post);
+
   }
+
 }
 
 /* --------------------
@@ -464,12 +495,9 @@ function createStamps() {
   const stamps = [
 
     "QMS",
-    "NETWORK",
     "QUEER",
-    "COLLAB",
     "ART",
-
-    "ARCHIVE",
+    "NETWORK",
     "COMMUNITY"
 
   ];
@@ -500,35 +528,10 @@ function createStamps() {
       random(10, 80) + "%";
 
     stamp.style.transform =
-      `rotate(${random(-25, 25)}deg)`;
+      `rotate(${random(-25,25)}deg)`;
 
     board.appendChild(stamp);
-  }
-}
 
-/* --------------------
-ENTITY LABELS
--------------------- */
-
-function getEntityLabel(
-  item
-) {
-
-  switch (
-    item.entityType
-  ) {
-
-    case "publication":
-      return "PUBBLICAZIONE";
-
-    case "video":
-      return "VIDEO";
-
-    case "project":
-      return "PROGETTO";
-
-    default:
-      return item.category;
   }
 
 }
@@ -543,9 +546,10 @@ function random(
 ) {
 
   return Math.floor(
-    Math.random()
-    * (max - min + 1)
+    Math.random() *
+    (max - min + 1)
   ) + min;
+
 }
 
 function debounce(
@@ -557,9 +561,7 @@ function debounce(
 
   return () => {
 
-    clearTimeout(
-      timer
-    );
+    clearTimeout(timer);
 
     timer =
       setTimeout(

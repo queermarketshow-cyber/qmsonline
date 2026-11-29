@@ -1,5 +1,3 @@
-import { partners } from "assets/js/partners.js";
-
 /* =====================================
    ELEMENTS
 ===================================== */
@@ -23,7 +21,9 @@ const closeButton =
    INIT
 ===================================== */
 
-export function initializeModalLinks() {
+export function initializeModalLinks(
+  partners
+) {
 
   const buttons =
     document.querySelectorAll(
@@ -63,16 +63,15 @@ export function initializeModalLinks() {
 
 function getEntityLabel(item) {
 
-  switch (item.entityType) {
+  switch (
+    item.entityType
+  ) {
 
     case "publication":
       return "PUBBLICAZIONE";
 
     case "video":
       return "VIDEO";
-
-    case "project":
-      return "PROGETTO";
 
     default:
       return item.category;
@@ -87,7 +86,9 @@ function getEntityLabel(item) {
 
 function getActionLabel(item) {
 
-  switch (item.entityType) {
+  switch (
+    item.entityType
+  ) {
 
     case "video":
       return "Guarda il video";
@@ -107,6 +108,8 @@ function getActionLabel(item) {
 ===================================== */
 
 function openItem(item) {
+
+  if (!modalBody) return;
 
   modalBody.innerHTML = `
 
@@ -140,26 +143,28 @@ function openItem(item) {
 
           </span>
 
-          ${item.year
-            ? `
-              <span
-                class="partner-detail-year"
-              >
-                ${item.year}
-              </span>
-            `
-            : ""
+          ${
+            item.year
+              ? `
+                <span
+                  class="partner-detail-year"
+                >
+                  ${item.year}
+                </span>
+              `
+              : ""
           }
 
-          ${item.location
-            ? `
-              <span
-                class="partner-detail-location"
-              >
-                ${item.location}
-              </span>
-            `
-            : ""
+          ${
+            item.location
+              ? `
+                <span
+                  class="partner-detail-location"
+                >
+                  ${item.location}
+                </span>
+              `
+              : ""
           }
 
         </div>
@@ -183,6 +188,7 @@ function openItem(item) {
       >
 
         ${(item.tags || [])
+
           .map(
             tag => `
               <span>
@@ -190,8 +196,8 @@ function openItem(item) {
               </span>
             `
           )
-          .join("")
-        }
+
+          .join("")}
 
       </div>
 
@@ -216,19 +222,21 @@ function openItem(item) {
 
   `;
 
-  modal.classList.add(
+  modal?.classList.add(
     "active"
   );
 
   document.body.style.overflow =
     "hidden";
 
-  updateUrlHash(item.id);
+  updateUrlHash(
+    item.id
+  );
 
 }
 
 /* =====================================
-   URL STATE
+   URL
 ===================================== */
 
 function updateUrlHash(id) {
@@ -247,7 +255,7 @@ function updateUrlHash(id) {
 
 function closeModal() {
 
-  modal.classList.remove(
+  modal?.classList.remove(
     "active"
   );
 
@@ -279,15 +287,15 @@ if (modal) {
 
   modal.addEventListener(
     "click",
-    e => {
+    event => {
 
       if (
 
-        e.target === modal
+        event.target === modal
 
         ||
 
-        e.target.classList.contains(
+        event.target.classList.contains(
           "partner-modal-overlay"
         )
 
@@ -304,10 +312,10 @@ if (modal) {
 
 document.addEventListener(
   "keydown",
-  e => {
+  event => {
 
     if (
-      e.key === "Escape"
+      event.key === "Escape"
     ) {
 
       closeModal();
@@ -318,15 +326,17 @@ document.addEventListener(
 );
 
 /* =====================================
-   EXTERNAL OPEN SUPPORT
+   EXTERNAL OPEN
 ===================================== */
 
-export function openItemById(id) {
+export function openItemById(
+  id,
+  partners
+) {
 
   const item =
     partners.find(
-      partner =>
-        partner.id === id
+      partner => partner.id === id
     );
 
   if (!item) return;
