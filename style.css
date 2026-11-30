@@ -2406,14 +2406,11 @@ section#artist3,
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  backdrop-filter:blur(4px);
-  padding:1rem;
-  border-radius:50%;
 }
 
 .board-center img {
-  max-width: 85 px;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
