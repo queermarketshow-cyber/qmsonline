@@ -4,7 +4,7 @@ CONFIG
 
 const DATA_URL = "collab.json";
 
-const VISIBLE_PARTNERS = 12;
+const VISIBLE_PARTNERS = 15;
 
 const board =
   document.querySelector(".network-board");
@@ -30,27 +30,31 @@ SLOTS
 
 const slots = [
 
-  { x: 15, y: 18 },
-  { x: 28, y: 15 },
+  { x: 12, y: 16 },
+  { x: 26, y: 12 },
+  { x: 42, y: 18 },
 
-  { x: 70, y: 14 },
-  { x: 84, y: 22 },
+  { x: 68, y: 12 },
+  { x: 84, y: 18 },
 
-  { x: 20, y: 40 },
-  { x: 38, y: 34 },
+  { x: 18, y: 38 },
+  { x: 34, y: 32 },
 
-  { x: 52, y: 28 },
+  { x: 72, y: 36 },
+  { x: 86, y: 48 },
 
-  { x: 72, y: 42 },
-  { x: 86, y: 58 },
+  { x: 14, y: 60 },
+  { x: 30, y: 76 },
 
-  { x: 22, y: 68 },
+  { x: 50, y: 82 },
 
-  { x: 48, y: 76 },
+  { x: 68, y: 76 },
+  { x: 84, y: 66 },
 
-  { x: 72, y: 80 }
+  { x: 78, y: 28 }
 
 ];
+
 
 /* --------------------
 INIT
@@ -253,6 +257,34 @@ function createPartner(
 
   const jitterY =
     random(-9, 9);
+  
+    let finalX =
+  slot.x + jitterX;
+
+let finalY =
+  slot.y + jitterY;
+
+const distanceFromCenter =
+  Math.hypot(
+    finalX - 50,
+    finalY - 50
+  );
+
+if (distanceFromCenter < 18) {
+
+  const angle =
+    Math.atan2(
+      finalY - 50,
+      finalX - 50
+    );
+
+  finalX =
+    50 + Math.cos(angle) * 18;
+
+  finalY =
+    50 + Math.sin(angle) * 18;
+
+}
 
   const rotationPool = [
     -15,
@@ -274,10 +306,10 @@ function createPartner(
     ];
 
   node.style.left =
-    `${slot.x + jitterX}%`;
-
+  `${finalX}%`;
+  
   node.style.top =
-    `${slot.y + jitterY}%`;
+  `${finalY}%`;
 
   node.style.transform =
     `translate(-50%,-50%) rotate(${rotation}deg)`;
@@ -444,8 +476,8 @@ function createSecondaryLinks(
 
   const totalLinks =
     Math.min(
-      Math.floor(nodes.length * 1.2),
-      14
+      Math.floor(nodes.length * 1.8),
+      25
     );
 
   for (
