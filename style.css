@@ -2412,7 +2412,7 @@ section#artist3,
 }
 
 .board-center img {
-  width: 180 px;
+  max-width: 85 px;
   height: auto;
   object-fit: contain;
   display: block;
