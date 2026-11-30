@@ -2,8 +2,7 @@
 CONFIG
 -------------------- */
 
-const DATA_URL =
-  "collab.json";
+const DATA_URL = "collab.json";
 
 const VISIBLE_PARTNERS = 12;
 
@@ -21,7 +20,9 @@ const svgFront =
   );
 
 const center =
-  document.querySelector(".board-center");
+  document.querySelector(
+    ".board-center"
+  );
 
 /* --------------------
 SLOTS
@@ -51,7 +52,6 @@ const slots = [
 
 ];
 
-
 /* --------------------
 INIT
 -------------------- */
@@ -67,11 +67,19 @@ MAIN
 
 async function initNetwork() {
 
-  if (!board || !svg || !center) {
+  if (
+    !board ||
+    !svgBack ||
+    !svgFront ||
+    !center
+  ) {
+
     console.warn(
       "QMS Network: elementi mancanti"
     );
+
     return;
+
   }
 
   try {
@@ -133,7 +141,8 @@ function buildBoard(partners) {
     )
     .forEach(el => el.remove());
 
-  svg.innerHTML = "";
+  svgBack.innerHTML = "";
+  svgFront.innerHTML = "";
 
   const randomPartners =
     getRandomItems(partners);
@@ -159,12 +168,15 @@ function buildBoard(partners) {
     }
   );
 
-  createSecondaryLinks(
-    createdNodes
-  );
+  setTimeout(() => {
+
+    createSecondaryLinks(
+      createdNodes
+    );
+
+  }, 50);
 
   createPostIts();
-
   createStamps();
 
 }
@@ -237,20 +249,20 @@ function createPartner(
     partner.id;
 
   const jitterX =
-    random(-5, 5);
+    random(-9, 9);
 
   const jitterY =
-    random(-5, 5);
+    random(-9, 9);
 
   const rotationPool = [
+    -15,
     -12,
     -10,
-    -8,
-    -6,
-    5,
-    8,
-    10,
-    13
+    -7,
+    6,
+    9,
+    12,
+    15
   ];
 
   const rotation =
@@ -277,8 +289,7 @@ function createPartner(
     <img
       src="${partner.logo}"
       alt="${partner.name}"
-      loading="lazy"
-    >
+      loading="lazy">
 
     <span class="partner-category">
       ${getEntityLabel(partner)}
@@ -361,7 +372,7 @@ function getEntityLabel(
 }
 
 /* --------------------
-CONNECTIONS
+CENTER CONNECTIONS
 -------------------- */
 
 function drawConnection(
@@ -414,24 +425,26 @@ function drawConnection(
 
   path.setAttribute(
     "d",
-    `
-      M ${x1} ${y1}
-      L ${x2} ${y2}
-    `
+    `M ${x1} ${y1} L ${x2} ${y2}`
   );
 
-  svg.appendChild(path);
+  svgFront.appendChild(path);
 
   return path;
 
 }
+
+/* --------------------
+NODE TO NODE LINKS
+-------------------- */
+
 function createSecondaryLinks(
   nodes
 ) {
 
   const totalLinks =
     Math.min(
-      nodes.length * 1.2,
+      Math.floor(nodes.length * 1.2),
       14
     );
 
@@ -473,6 +486,7 @@ function createSecondaryLinks(
   }
 
 }
+
 function drawNodeToNode(
   nodeA,
   nodeB
@@ -520,13 +534,10 @@ function drawNodeToNode(
 
   path.setAttribute(
     "d",
-    `
-      M ${x1} ${y1}
-      L ${x2} ${y2}
-    `
+    `M ${x1} ${y1} L ${x2} ${y2}`
   );
 
-  svg.appendChild(path);
+  svgBack.appendChild(path);
 
 }
 
@@ -593,7 +604,6 @@ function createPostIts() {
       "post-it";
 
     post.textContent =
-
       notes[
         Math.floor(
           Math.random() *
@@ -608,7 +618,7 @@ function createPostIts() {
       random(10, 90) + "%";
 
     post.style.transform =
-      `rotate(${random(-12,12)}deg)`;
+      `rotate(${random(-15,15)}deg)`;
 
     board.appendChild(post);
 
@@ -643,7 +653,6 @@ function createStamps() {
       "stamp";
 
     stamp.textContent =
-
       stamps[
         Math.floor(
           Math.random() *
