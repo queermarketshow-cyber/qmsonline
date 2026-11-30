@@ -157,19 +157,9 @@
         "archiveMarginNote"
       );
 
-    const counterEl =
-      document.getElementById(
-        "archiveLiveCounter"
-      );
-
     const foldersContainer =
       document.querySelector(
         ".gallery-folders"
-      );
-
-    const mosaicGrid =
-      document.querySelector(
-        ".mosaic-grid"
       );
 
     const modalEl =
@@ -184,7 +174,6 @@
 
     if (
       !noteEl ||
-      !counterEl ||
       !foldersContainer
     ) return;
 
@@ -215,132 +204,10 @@
 
       noteEl.innerHTML =
         `<strong>Nota a margine:</strong> ${notes[noteIndex]}`;
-
     }
 
     function cycleNote() {
       renderNote(noteIndex + 1);
-    }
-
-    function getTotalPages(folders) {
-
-      let totalPages = 0;
-
-      folders.forEach(folder => {
-
-        const rawCount =
-          folder.dataset.photoCount ||
-          folder.dataset.count ||
-          folder.dataset.pages ||
-          folder.getAttribute(
-            "data-photos"
-          );
-
-        if (
-          rawCount &&
-          !Number.isNaN(
-            Number(rawCount)
-          )
-        ) {
-
-          totalPages +=
-            Number(rawCount);
-
-          return;
-        }
-
-        const countBadge =
-          folder.querySelector(
-            "[data-photo-count], .photo-count, .folder-count"
-          );
-
-        if (countBadge) {
-
-          const parsed =
-            parseInt(
-              (
-                countBadge.textContent ||
-                ""
-              ).replace(/\D+/g, ""),
-              10
-            );
-
-          if (
-            !Number.isNaN(parsed) &&
-            parsed > 0
-          ) {
-
-            totalPages += parsed;
-            return;
-
-          }
-
-        }
-
-        const imgs =
-          folder.querySelectorAll(
-            "img"
-          );
-
-        if (imgs.length > 1) {
-          totalPages += imgs.length;
-        }
-
-      });
-
-      if (
-        !totalPages &&
-        mosaicGrid
-      ) {
-
-        const mosaicImgs =
-          mosaicGrid.querySelectorAll(
-            "img"
-          ).length;
-
-        if (
-          mosaicImgs > 0
-        ) {
-          totalPages = mosaicImgs;
-        }
-
-      }
-
-      return totalPages;
-
-    }
-
-    function updateCounter() {
-
-      const folders =
-        foldersContainer.querySelectorAll(
-          ".folder-preview"
-        );
-
-      const chapterCount =
-        folders.length;
-
-      const totalPages =
-        getTotalPages(folders);
-
-      counterEl.innerHTML = `
-        <span class="archive-stat">
-          ${chapterCount}
-          <small>CAPITOLI APERTI</small>
-        </span>
-
-        <span
-          class="archive-separator"
-          aria-hidden="true">
-          ✦
-        </span>
-
-        <span class="archive-stat">
-          ${totalPages}
-          <small>PAGINE SCRITTE</small>
-        </span>
-      `;
-
     }
 
     noteEl.addEventListener(
@@ -365,12 +232,26 @@
       }
     );
 
-    const observer =
-      new MutationObserver(
-        updateCounter
-      );
+    /* --------------------------------
+       COUNTER ARCHIVIO
+       usa SOLO gallery-folders.js
+    -------------------------------- */
 
-    observer.observe(
+    const archiveObserver =
+      new MutationObserver(() => {
+
+        if (
+          typeof updateArchiveCounter ===
+          "function"
+        ) {
+
+          updateArchiveCounter();
+
+        }
+
+      });
+
+    archiveObserver.observe(
       foldersContainer,
       {
         childList: true,
@@ -379,37 +260,25 @@
       }
     );
 
-    if (mosaicGrid) {
-
-      new MutationObserver(
-        updateCounter
-      ).observe(
-        mosaicGrid,
-        {
-          childList: true,
-          subtree: true
-        }
-      );
-
-    }
+    /* --------------------------------
+       NOTE DINAMICHE
+    -------------------------------- */
 
     if (modalEl) {
 
-      new MutationObserver(
-        () => {
+      new MutationObserver(() => {
 
-          if (
-            !modalEl.classList.contains(
-              "hidden"
-            )
-          ) {
+        if (
+          !modalEl.classList.contains(
+            "hidden"
+          )
+        ) {
 
-            renderNote(1);
-
-          }
+          renderNote(1);
 
         }
-      ).observe(
+
+      }).observe(
         modalEl,
         {
           attributes: true,
@@ -421,24 +290,22 @@
 
     if (mosaicEl) {
 
-      new MutationObserver(
-        () => {
+      new MutationObserver(() => {
 
-          if (
-            mosaicEl.classList.contains(
-              "open"
-            ) &&
-            !mosaicEl.classList.contains(
-              "hidden"
-            )
-          ) {
+        if (
+          mosaicEl.classList.contains(
+            "open"
+          ) &&
+          !mosaicEl.classList.contains(
+            "hidden"
+          )
+        ) {
 
-            renderNote(3);
-
-          }
+          renderNote(3);
 
         }
-      ).observe(
+
+      }).observe(
         mosaicEl,
         {
           attributes: true,
@@ -449,11 +316,20 @@
     }
 
     renderNote(0);
-    updateCounter();
+
+    if (
+      typeof updateArchiveCounter ===
+      "function"
+    ) {
+
+      updateArchiveCounter();
+
+    }
 
   });
 })();
 </script>
+
 
 </body>
 
