@@ -10,8 +10,15 @@ const VISIBLE_PARTNERS = 12;
 const board =
   document.querySelector(".network-board");
 
-const svg =
-  document.querySelector(".board-connections");
+const svgBack =
+  document.querySelector(
+    ".board-connections-back"
+  );
+
+const svgFront =
+  document.querySelector(
+    ".board-connections-front"
+  );
 
 const center =
   document.querySelector(".board-center");
@@ -22,24 +29,28 @@ SLOTS
 
 const slots = [
 
-  { x: 10, y: 12 },
-  { x: 28, y: 10 },
-  { x: 72, y: 12 },
-  { x: 88, y: 25 },
+  { x: 15, y: 18 },
+  { x: 28, y: 15 },
 
-  { x: 12, y: 38 },
-  { x: 88, y: 42 },
+  { x: 70, y: 14 },
+  { x: 84, y: 22 },
 
-  { x: 18, y: 68 },
-  { x: 32, y: 88 },
+  { x: 20, y: 40 },
+  { x: 38, y: 34 },
 
-  { x: 68, y: 87 },
-  { x: 84, y: 74 },
+  { x: 52, y: 28 },
 
-  { x: 22, y: 55 },
-  { x: 78, y: 58 }
+  { x: 72, y: 42 },
+  { x: 86, y: 58 },
+
+  { x: 22, y: 68 },
+
+  { x: 48, y: 76 },
+
+  { x: 72, y: 80 }
 
 ];
+
 
 /* --------------------
 INIT
@@ -114,44 +125,46 @@ async function loadPartners() {
 BUILD
 -------------------- */
 
-function buildBoard(
-  partners
-) {
+function buildBoard(partners) {
 
   document
     .querySelectorAll(
       ".partner-node,.post-it,.stamp"
     )
-    .forEach(
-      el => el.remove()
-    );
+    .forEach(el => el.remove());
 
   svg.innerHTML = "";
 
   const randomPartners =
-    getRandomItems(
-      partners
-    );
+    getRandomItems(partners);
 
   const shuffledSlots =
-    [...slots]
-      .sort(
-        () =>
-          Math.random() - 0.5
-      );
+    [...slots].sort(
+      () => Math.random() - 0.5
+    );
+
+  const createdNodes = [];
 
   randomPartners.forEach(
     (partner, index) => {
 
-      createPartner(
-        partner,
-        shuffledSlots[index]
-      );
+      const node =
+        createPartner(
+          partner,
+          shuffledSlots[index]
+        );
+
+      createdNodes.push(node);
 
     }
   );
 
+  createSecondaryLinks(
+    createdNodes
+  );
+
   createPostIts();
+
   createStamps();
 
 }
@@ -223,14 +236,36 @@ function createPartner(
   node.dataset.partner =
     partner.id;
 
+  const jitterX =
+    random(-5, 5);
+
+  const jitterY =
+    random(-5, 5);
+
+  const rotationPool = [
+    -12,
+    -10,
+    -8,
+    -6,
+    5,
+    8,
+    10,
+    13
+  ];
+
   const rotation =
-    random(-8, 8);
+    rotationPool[
+      Math.floor(
+        Math.random() *
+        rotationPool.length
+      )
+    ];
 
   node.style.left =
-    `${slot.x}%`;
+    `${slot.x + jitterX}%`;
 
   node.style.top =
-    `${slot.y}%`;
+    `${slot.y + jitterY}%`;
 
   node.style.transform =
     `translate(-50%,-50%) rotate(${rotation}deg)`;
@@ -246,9 +281,7 @@ function createPartner(
     >
 
     <span class="partner-category">
-
       ${getEntityLabel(partner)}
-
     </span>
 
     <h3>
@@ -297,6 +330,8 @@ function createPartner(
     );
 
   }, 10);
+
+  return node;
 
 }
 
@@ -363,14 +398,6 @@ function drawConnection(
     boardRect.top +
     nodeRect.height / 2;
 
-  const curveX =
-    ((x1 + x2) / 2) +
-    random(-120, 120);
-
-  const curveY =
-    ((y1 + y2) / 2) +
-    random(-120, 120);
-
   const path =
     document.createElementNS(
       "http://www.w3.org/2000/svg",
@@ -388,15 +415,118 @@ function drawConnection(
   path.setAttribute(
     "d",
     `
-    M ${x1} ${y1}
-    Q ${curveX} ${curveY}
-    ${x2} ${y2}
+      M ${x1} ${y1}
+      L ${x2} ${y2}
     `
   );
 
   svg.appendChild(path);
 
   return path;
+
+}
+function createSecondaryLinks(
+  nodes
+) {
+
+  const totalLinks =
+    Math.min(
+      nodes.length * 1.2,
+      14
+    );
+
+  for (
+    let i = 0;
+    i < totalLinks;
+    i++
+  ) {
+
+    const from =
+      nodes[
+        random(
+          0,
+          nodes.length - 1
+        )
+      ];
+
+    const to =
+      nodes[
+        random(
+          0,
+          nodes.length - 1
+        )
+      ];
+
+    if (
+      !from ||
+      !to ||
+      from === to
+    ) {
+      continue;
+    }
+
+    drawNodeToNode(
+      from,
+      to
+    );
+
+  }
+
+}
+function drawNodeToNode(
+  nodeA,
+  nodeB
+) {
+
+  const boardRect =
+    board.getBoundingClientRect();
+
+  const rectA =
+    nodeA.getBoundingClientRect();
+
+  const rectB =
+    nodeB.getBoundingClientRect();
+
+  const x1 =
+    rectA.left -
+    boardRect.left +
+    rectA.width / 2;
+
+  const y1 =
+    rectA.top -
+    boardRect.top +
+    rectA.height / 2;
+
+  const x2 =
+    rectB.left -
+    boardRect.left +
+    rectB.width / 2;
+
+  const y2 =
+    rectB.top -
+    boardRect.top +
+    rectB.height / 2;
+
+  const path =
+    document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "path"
+    );
+
+  path.classList.add(
+    "connection",
+    "secondary"
+  );
+
+  path.setAttribute(
+    "d",
+    `
+      M ${x1} ${y1}
+      L ${x2} ${y2}
+    `
+  );
+
+  svg.appendChild(path);
 
 }
 

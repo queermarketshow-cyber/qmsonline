@@ -2679,6 +2679,17 @@ section#artist3,
     letter-spacing: 0.14em;
   }
 }
+.connection.secondary{
+  opacity:.22;
+  stroke-width:1.4;
+}
+
+.connection{
+  stroke:#d12f2f;
+  fill:none;
+  opacity:.55;
+  stroke-width:2;
+}
 
 /* ============================================================
    CONTATTI
