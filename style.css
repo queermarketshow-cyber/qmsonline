@@ -3116,6 +3116,7 @@ a.sost-card.sost-cta:focus-visible {
 
 /* ============================================================
    GALLERIA CARTELLE, MODALE GALLERIA, LIGHTBOX & MOSAICO
+   (Ottimizzato con Archivio Curatoriale V3)
 ============================================================ */
 
 .qms-gallery-narrativa.chaos {
@@ -3156,13 +3157,14 @@ a.sost-card.sost-cta:focus-visible {
   opacity: 1;
   mix-blend-mode: normal;
   background: #f5f2ec;
-  padding: 5px 5px 17px 5px;
+  padding: 5px 5px 17px;
   border: 2px solid #111;
   border-radius: 0;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.85), 4px 4px 0 #000;
   filter: contrast(1.32) saturate(1.22);
   transform-origin: center;
   pointer-events: auto;
+  will-change: filter, border-color, box-shadow;
   transition:
     border-color 0.11s ease,
     box-shadow 0.13s ease,
@@ -3234,6 +3236,7 @@ a.sost-card.sost-cta:focus-visible {
   cursor: pointer;
   pointer-events: auto;
   user-select: none;
+  touch-action: manipulation;
   transition:
     background-color 0.12s ease,
     color 0.12s ease,
@@ -3250,65 +3253,143 @@ a.sost-card.sost-cta:focus-visible {
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.98), 12px 12px 0 #fff;
 }
 
+/* ============================================================
+   ARCHIVIO CURATORIALE V3 & CONTATORE
+============================================================ */
+
 .gallery-folders {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.35rem;
-  padding: 1.25rem 0;
-  max-width: 1200px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 3rem 2rem;
+  max-width: 1500px;
   margin: 0 auto;
+  padding: 2rem 0 4rem;
   touch-action: pan-y;
+}
+
+.archive-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin: 4rem auto;
+  text-transform: uppercase;
+}
+
+.archive-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 900;
+  line-height: 1;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.archive-stat small {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  opacity: 0.75;
+}
+
+.archive-separator {
+  font-size: 2rem;
+  color: var(--primary-color);
 }
 
 .folder-preview {
   position: relative;
-  overflow: hidden;
-  border: 2px solid #111;
-  background: #f5f2ec;
-  padding: 7px 7px 0 7px;
-  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
   border-radius: 0;
-  transform: rotate(-1.5deg) translateZ(0);
-  transition:
-    transform 0.13s cubic-bezier(0.2, 0.9, 0.3, 1),
-    border-color 0.11s ease,
-    box-shadow 0.13s ease;
-  box-shadow: 6px 6px 0 #000;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: none;
   touch-action: pan-y;
+  transition: transform 0.25s ease;
 }
 
-.folder-preview:nth-child(even) {
-  transform: rotate(1.5deg) translateZ(0);
-}
-
-.folder-preview:hover {
-  transform: rotate(0deg) scale(1.03) translateZ(0);
-  border-color: var(--primary-color);
-  box-shadow: 8px 8px 0 var(--primary-color);
+.folder-preview:hover,
+.folder-preview:focus-visible {
+  transform: translateY(-6px);
+  outline: none;
 }
 
 .folder-preview img {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  height: 420px;
   display: block;
-  filter: contrast(1.25) saturate(1.15);
+  object-fit: cover;
+  object-position: center;
+  background: #f5f2ec;
+  padding: 8px 8px 20px;
+  border: 2px solid #111;
+  border-radius: 0;
+  box-shadow: 7px 7px 0 #000;
+  filter: contrast(1.22) saturate(1.12);
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.folder-preview:hover img,
+.folder-preview:focus-visible img {
+  transform: scale(1.015);
+  filter: contrast(1.35) saturate(1.18);
+  border-color: var(--primary-color);
+  box-shadow: 10px 10px 0 var(--primary-color);
 }
 
 .folder-overlay {
-  position: relative;
-  width: calc(100% + 14px);
-  margin-left: -7px;
-  padding: 0.75rem;
-  background: #000;
-  color: var(--primary-color);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  text-align: center;
-  border-top: 2px solid var(--primary-color);
+  position: static;
+  background: transparent;
+  width: 100%;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
 }
+
+.folder-title {
+  display: block;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.folder-overlay small {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  opacity: 1;
+}
+
+.folder-overlay::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-top: 1rem;
+  background: var(--primary-color);
+}
+
+/* ============================================================
+   MODALE GALLERIA
+============================================================ */
 
 #galleryModal {
   position: fixed;
@@ -3341,12 +3422,18 @@ a.sost-card.sost-cta:focus-visible {
 }
 
 #galleryModal .modal-caption {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   text-align: center;
 }
 
 #galleryModal .modal-album-title {
+  display: inline-block;
   margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: var(--primary-color);
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 #fff;
 }
 
 #galleryModal .modal-photographer {
@@ -3364,6 +3451,14 @@ a.sost-card.sost-cta:focus-visible {
   text-decoration: underline;
 }
 
+.modal-meta {
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
 #galleryModal > .modal-content > .close {
   position: absolute;
   top: 14px;
@@ -3378,6 +3473,7 @@ a.sost-card.sost-cta:focus-visible {
   width: 36px;
   height: 36px;
   cursor: pointer;
+  touch-action: manipulation;
   z-index: 1000;
 }
 
@@ -3400,11 +3496,10 @@ a.sost-card.sost-cta:focus-visible {
   cursor: pointer;
   border-radius: 0;
   background: #f5f2ec;
-  padding: 5px 5px 16px 5px;
+  padding: 5px 5px 16px;
   border: 2px solid #111;
   box-shadow: 5px 5px 0 #000;
   transition: transform 0.12s ease, border-color 0.12s ease;
-  touch-action: pan-y;
 }
 
 #galleryModal .modal-grid img:hover {
@@ -3434,7 +3529,7 @@ a.sost-card.sost-cta:focus-visible {
   max-height: 68dvh;
   object-fit: contain;
   background: #f5f2ec;
-  padding: 8px 8px 24px 8px;
+  padding: 8px 8px 24px;
   border: 2px solid #111;
   box-shadow: 6px 6px 0 #000;
 }
@@ -3454,6 +3549,7 @@ a.sost-card.sost-cta:focus-visible {
   box-shadow: 4px 4px 0 #000;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
 }
 
 #galleryModal .prev {
@@ -3463,6 +3559,10 @@ a.sost-card.sost-cta:focus-visible {
 #galleryModal .next {
   right: 10px;
 }
+
+/* ============================================================
+   LIGHTBOX
+============================================================ */
 
 .lightbox {
   position: fixed;
@@ -3494,7 +3594,7 @@ a.sost-card.sost-cta:focus-visible {
   max-height: 75dvh;
   object-fit: contain;
   background: #f5f2ec;
-  padding: 8px 8px 24px 8px;
+  padding: 8px 8px 24px;
   border: 2px solid #111;
   box-shadow: 7px 7px 0 #000;
 }
@@ -3512,6 +3612,7 @@ a.sost-card.sost-cta:focus-visible {
   box-shadow: 4px 4px 0 #000;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   padding: 0.35rem 0.65rem;
 }
 
@@ -3538,7 +3639,12 @@ a.sost-card.sost-cta:focus-visible {
   width: 38px;
   height: 38px;
   cursor: pointer;
+  touch-action: manipulation;
 }
+
+/* ============================================================
+   MOSAICO
+============================================================ */
 
 .mosaic-gallery {
   position: fixed;
@@ -3551,6 +3657,8 @@ a.sost-card.sost-cta:focus-visible {
   z-index: calc(var(--z-gallery) - 1);
   overflow-y: auto;
   padding: 2rem;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   transition: opacity 0.16s ease, visibility 0.16s ease;
 }
 
@@ -3573,7 +3681,7 @@ a.sost-card.sost-cta:focus-visible {
   width: 100%;
   border-radius: 0;
   background: #f5f2ec;
-  padding: 5px 5px 16px 5px;
+  padding: 5px 5px 16px;
   border: 2px solid #111;
   box-shadow: 5px 5px 0 #000;
   cursor: pointer;
@@ -3596,9 +3704,14 @@ a.sost-card.sost-cta:focus-visible {
   border-radius: 0;
   box-shadow: 4px 4px 0 #000;
   cursor: pointer;
+  touch-action: manipulation;
   z-index: 10;
   padding: 0.2rem 0.6rem;
 }
+
+/* ============================================================
+   RESPONSIVE & ACCESSIBILITY
+============================================================ */
 
 @media (max-width: 768px) {
   .qms-gallery-grid {
@@ -3609,7 +3722,7 @@ a.sost-card.sost-cta:focus-visible {
   .qms-gallery-images img {
     width: clamp(92px, 25vw, 138px);
     height: clamp(110px, 30vw, 165px);
-    padding: 4px 4px 13px 4px;
+    padding: 4px 4px 13px;
     box-shadow: 4px 4px 0 #000;
   }
 
@@ -3624,6 +3737,108 @@ a.sost-card.sost-cta:focus-visible {
     border-width: 3px;
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.95), 7px 7px 0 var(--primary-color);
   }
+
+  .gallery-folders {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .folder-preview img {
+    height: 300px;
+  }
+
+  .archive-counter {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .archive-separator {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qms-gallery-images img,
+  .qms-gallery-labels .label,
+  .chaos-button,
+  .folder-preview,
+  .folder-preview img,
+  #galleryModal .modal-grid img,
+  .mosaic-gallery,
+  .mosaic-grid img {
+    transition: none;
+  }
+
+  .folder-preview:hover,
+  .folder-preview:focus-visible,
+  .folder-preview:hover img,
+  .folder-preview:focus-visible img,
+  #galleryModal .modal-grid img:hover,
+  .mosaic-grid img:hover {
+    transform: none;
+  }
+}
+#galleryModal .modal-caption {
+
+  text-align: center;
+
+  margin-bottom: 2rem;
+}
+
+#galleryModal .modal-album-title {
+
+  display: inline-block;
+
+  margin: 0;
+
+  padding: .5rem .9rem;
+
+  background: var(--primary-color);
+
+  color: #000;
+
+  border: 2px solid #000;
+
+  box-shadow: 4px 4px 0 #fff;
+}
+
+.modal-meta {
+
+  margin-top: 1rem;
+
+  font-size: .75rem;
+
+  font-weight: 800;
+
+  letter-spacing: .18em;
+
+  text-transform: uppercase;
+
+  opacity: .85;
+}
+
+.modal-photographer {
+
+  margin-top: .8rem;
+
+  font-size: .85rem;
+
+  opacity: .75;
+}
+
+.modal-photographer::after {
+
+  content: "";
+
+  display: block;
+
+  width: 60px;
+
+  height: 2px;
+
+  margin: 1rem auto 0;
+
+  background: var(--primary-color);
 }
 
 /* ============================================================

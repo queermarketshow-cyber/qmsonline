@@ -98,6 +98,13 @@ function renderFolderPreviews() {
     preview.dataset.folderIndex =
       window.galleryData.indexOf(folder);
 
+    preview.dataset.photoCount =
+      folder.images?.length || 0;
+
+    /* ---------------------------
+       FOTO COPERTINA
+    --------------------------- */
+
     const img =
       document.createElement("img");
 
@@ -116,19 +123,37 @@ function renderFolderPreviews() {
 
     img.loading = "lazy";
 
+    /* ---------------------------
+       BLOCCO METADATI
+    --------------------------- */
+
     const overlay =
       document.createElement("div");
 
     overlay.className =
       "folder-overlay";
 
-    overlay.textContent =
-      folder.name || "";
+    const pageCount =
+      folder.images?.length || 0;
+
+    overlay.innerHTML = `
+      <span class="folder-title">
+        ${folder.name || ""}
+      </span>
+
+      <small>
+        ${pageCount}
+        ${pageCount === 1 ? "pagina" : "pagine"}
+      </small>
+    `;
 
     preview.appendChild(img);
     preview.appendChild(overlay);
 
-    /* click cartella */
+    /* ---------------------------
+       APERTURA MODALE
+    --------------------------- */
+
     preview.addEventListener("click", () => {
 
       console.log(
@@ -157,6 +182,55 @@ function renderFolderPreviews() {
   });
 
   setupVisibilityObserver();
+  updateArchiveCounter();
+
+}
+function updateArchiveCounter() {
+
+  const counterEl =
+    document.querySelector(
+      ".archive-counter"
+    );
+
+  if (!counterEl) return;
+
+  const folders =
+    document.querySelectorAll(
+      ".folder-preview"
+    );
+
+  const chapterCount =
+    folders.length;
+
+  const totalPages =
+    [...folders].reduce(
+      (total, folder) =>
+        total +
+        (
+          parseInt(
+            folder.dataset.photoCount,
+            10
+          ) || 0
+        ),
+      0
+    );
+
+  counterEl.innerHTML = `
+    <span class="archive-stat">
+      ${chapterCount}
+      <small>capitoli aperti</small>
+    </span>
+
+    <span class="archive-separator">
+      ✦
+    </span>
+
+    <span class="archive-stat">
+      ${totalPages}
+      <small>pagine scritte</small>
+    </span>
+  `;
+
 }
 
 /**

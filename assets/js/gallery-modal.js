@@ -24,15 +24,47 @@ function openFolderModal(folder) {
   const photographer =
     modal.querySelector(".modal-photographer");
 
+  const meta =
+    modal.querySelector(".modal-meta");
+
   const grid =
     modal.querySelector(".modal-grid");
 
   const carousel =
     modal.querySelector(".carousel");
 
+  /* ----------------------------------
+     TITOLO CAPITOLO
+  ---------------------------------- */
+
   if (title) {
-    title.textContent = folder.name || "";
+
+    title.textContent =
+      folder.name || "";
+
   }
+
+  /* ----------------------------------
+     CONTEGGIO PAGINE
+  ---------------------------------- */
+
+  const pageCount =
+    folder.images?.length || 0;
+
+  if (meta) {
+
+    meta.textContent =
+      `${pageCount} ${
+        pageCount === 1
+          ? "pagina"
+          : "pagine"
+      }`;
+
+  }
+
+  /* ----------------------------------
+     FOTOGRAFI
+  ---------------------------------- */
 
   if (photographer) {
 
@@ -43,23 +75,35 @@ function openFolderModal(folder) {
 
     if (Array.isArray(photographers)) {
 
-      photographer.textContent =
+      const names =
         photographers
           .map(p =>
             typeof p === "object"
               ? p.name
               : p
           )
+          .filter(Boolean)
           .join(", ");
+
+      photographer.textContent =
+        names
+          ? `fotografie di ${names}`
+          : "";
 
     } else {
 
       photographer.textContent =
-        photographers;
+        photographers
+          ? `fotografie di ${photographers}`
+          : "";
 
     }
 
   }
+
+  /* ----------------------------------
+     GRID IMMAGINI
+  ---------------------------------- */
 
   if (!grid) return;
 
@@ -79,9 +123,11 @@ function openFolderModal(folder) {
         img.src =
           `${folder.path}/${image}`;
 
-        img.alt = image;
+        img.alt =
+          `${folder.name} · immagine ${index + 1}`;
 
-        img.loading = "lazy";
+        img.loading =
+          "lazy";
 
         img.addEventListener(
           "click",
@@ -98,11 +144,20 @@ function openFolderModal(folder) {
   grid.classList.remove("hidden");
 
   if (carousel) {
-    carousel.classList.add("hidden");
+
+    carousel.classList.add(
+      "hidden"
+    );
+
   }
 
-  modal.classList.remove("hidden");
-  modal.classList.add("open");
+  modal.classList.remove(
+    "hidden"
+  );
+
+  modal.classList.add(
+    "open"
+  );
 
   document.body.style.overflow =
     "hidden";

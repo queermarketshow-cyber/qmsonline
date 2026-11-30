@@ -11,8 +11,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;900&display=swap"
-        rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -30,42 +29,38 @@
 
   <!-- NAVBAR -->
   <nav class="navbar" aria-label="Navigazione archivio">
-    <a href="index.html" class="logo">
-      Queer Market Show
-    </a>
+    <a href="index.html" class="logo">Queer Market Show</a>
 
-    <a href="javascript:history.back()" class="back-button" aria-label="Torna indietro">
-      ←
-    </a>
+    <a href="javascript:history.back()" class="back-button" aria-label="Torna indietro">←</a>
   </nav>
 
   <!-- MENU MOBILE -->
   <nav class="menu-mobile" aria-label="Navigazione mobile archivio">
-    <a href="javascript:history.back()" class="back-button-mobile" aria-label="Torna indietro">
-      ←
-    </a>
+    <a href="javascript:history.back()" class="back-button-mobile" aria-label="Torna indietro">←</a>
   </nav>
 
   <!-- =====================================================
        ARCHIVIO — FANZINE DELLE MEMORIE
   ====================================================== -->
   <main class="archive-main">
-    <section id="archivio" class="scroll-section qms-archive-page">
+    <section id="archivio" class="scroll-section qms-archive-page" aria-labelledby="archive-heading">
       <div class="section-tears" aria-hidden="true">
         <span class="tear tear-top tear-foto tear-wide"></span>
       </div>
+
       <header class="archive-hero">
-        <span class="archive-kicker">Archivio · Memorie &amp; Sguardi</span>
-        <h1>L'Archivio di QMS</h1>
+        <span class="archive-kicker">Archivio · Memorie &amp; sguardi</span>
+        <h1 id="archive-heading">Archivio vivente</h1>
         <p class="archive-intro">
-          Frammenti di serate, corpi, tavoli, sguardi e attraversamenti:
-          l'archivio vivo di ciò che abbiamo costruito insieme.
+          Frammenti di serate, corpi, tavoli, sguardi e attraversamenti: l'archivio vivo di ciò che abbiamo costruito insieme.
         </p>
+
         <div class="archive-manifesto-strip" aria-hidden="true">
           <span>01 / spazi, non posti</span>
           <span>02 / storie e sensazioni</span>
-          <span>03 / MEMORIA COLLETTIVA</span>
+          <span>03 / memoria collettiva</span>
         </div>
+
         <div class="archive-margin-bar">
           <p class="archive-margin-note"
              id="archiveMarginNote"
@@ -73,16 +68,28 @@
              tabindex="0"
              data-action="cycle-archive-note"
              title="Clicca per leggere un'altra nota a margine">
-            <strong>Nota a margine:</strong> qui non si archivia per catalogare, si tiene traccia di ciò che ci ha attraversatə.
+            <strong>Nota a margine:</strong> qui non si archivia per catalogare; si tiene traccia di ciò che ci ha attraversatə.
           </p>
-          <span class="archive-live-counter" id="archiveLiveCounter" aria-live="polite">
-            Archivio in ascolto
-          </span>
+
+          <div class="archive-counter" id="archiveLiveCounter" aria-live="polite">
+            <span class="archive-stat">
+              0
+              <small>capitoli aperti</small>
+            </span>
+
+            <span class="archive-separator" aria-hidden="true">✦</span>
+
+            <span class="archive-stat">
+              0
+              <small>pagine scritte</small>
+            </span>
+          </div>
         </div>
       </header>
 
       <!-- Cartelle generate da JS -->
       <div class="gallery-folders" id="gallery-folders"></div>
+
       <div class="archive-divider" aria-hidden="true">
         <span class="tear tear-bottom tear-sporco tear-large"></span>
       </div>
@@ -105,7 +112,8 @@
       <button type="button" class="close" aria-label="Chiudi album">&times;</button>
 
       <div class="modal-caption">
-        <h3 id="gallery-modal-title" class="modal-album-title"></h3>
+        <h2 id="gallery-modal-title" class="modal-album-title"></h2>
+        <div class="modal-meta" aria-live="polite"></div>
         <p class="modal-photographer"></p>
       </div>
 
@@ -121,10 +129,7 @@
 
         <button type="button" class="prev" aria-label="Foto precedente">❮</button>
 
-        <img
-          class="carousel-img"
-          src=""
-          alt="Immagine galleria">
+        <img class="carousel-img" src="" alt="Immagine della galleria">
 
         <button type="button" class="next" aria-label="Foto successiva">❯</button>
       </div>
@@ -155,7 +160,7 @@
         if (!noteEl || !counterEl || !foldersContainer) return;
 
         const notes = [
-          "qui non si archivia per catalogare, si tiene traccia di ciò che ci ha attraversatə.",
+          "qui non si archivia per catalogare; si tiene traccia di ciò che ci ha attraversatə.",
           "ogni foto è una notte trattenuta un secondo in più prima che facesse giorno.",
           "sguardi, tavoli, sudore, glitter e corpi che non chiedono permesso per restare.",
           "sfoglia a salti: non serve seguire un ordine per riconoscere un momento.",
