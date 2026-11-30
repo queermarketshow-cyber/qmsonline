@@ -2412,8 +2412,8 @@ section#artist3,
 }
 
 .board-center img {
-  width: 180%;
-  height: 100%;
+  width: 180 px;
+  height: auto;
   object-fit: contain;
   display: block;
 }
