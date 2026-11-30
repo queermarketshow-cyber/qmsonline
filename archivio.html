@@ -147,134 +147,313 @@
   <script src="assets/js/mosaic-gallery.js" defer></script>
 
   <script defer>
-    (() => {
-      "use strict";
+(() => {
+  "use strict";
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const noteEl = document.getElementById("archiveMarginNote");
-        const counterEl = document.getElementById("archiveLiveCounter");
-        const foldersContainer = document.querySelector(".gallery-folders");
-        const mosaicGrid = document.querySelector(".mosaic-grid");
-        const modalEl = document.getElementById("galleryModal");
-        const mosaicEl = document.getElementById("mosaicGallery");
-        if (!noteEl || !counterEl || !foldersContainer) return;
+  document.addEventListener("DOMContentLoaded", () => {
 
-        const notes = [
-          "qui non si archivia per catalogare; si tiene traccia di ciò che ci ha attraversatə.",
-          "ogni foto è una notte trattenuta un secondo in più prima che facesse giorno.",
-          "sguardi, tavoli, sudore, glitter e corpi che non chiedono permesso per restare.",
-          "sfoglia a salti: non serve seguire un ordine per riconoscere un momento.",
-          "le fotografie non chiudono una serata: la lasciano aperta a chi guarda dopo."
-        ];
+    const noteEl =
+      document.getElementById(
+        "archiveMarginNote"
+      );
 
-        let noteIndex = 0;
+    const counterEl =
+      document.getElementById(
+        "archiveLiveCounter"
+      );
 
-        function renderNote(nextIdx) {
-          if (typeof nextIdx === "number") {
-            noteIndex = ((nextIdx % notes.length) + notes.length) % notes.length;
-          }
-          noteEl.innerHTML = `<strong>Nota a margine:</strong> ${notes[noteIndex]}`;
+    const foldersContainer =
+      document.querySelector(
+        ".gallery-folders"
+      );
+
+    const mosaicGrid =
+      document.querySelector(
+        ".mosaic-grid"
+      );
+
+    const modalEl =
+      document.getElementById(
+        "galleryModal"
+      );
+
+    const mosaicEl =
+      document.getElementById(
+        "mosaicGallery"
+      );
+
+    if (
+      !noteEl ||
+      !counterEl ||
+      !foldersContainer
+    ) return;
+
+    const notes = [
+      "qui non si archivia per catalogare; si tiene traccia di ciò che ci ha attraversatə.",
+      "ogni foto è una notte trattenuta un secondo in più prima che facesse giorno.",
+      "sguardi, tavoli, sudore, glitter e corpi che non chiedono permesso per restare.",
+      "sfoglia a salti: non serve seguire un ordine per riconoscere un momento.",
+      "le fotografie non chiudono una serata: la lasciano aperta a chi guarda dopo."
+    ];
+
+    let noteIndex = 0;
+
+    function renderNote(nextIdx) {
+
+      if (
+        typeof nextIdx === "number"
+      ) {
+
+        noteIndex =
+          (
+            (nextIdx % notes.length) +
+            notes.length
+          ) %
+          notes.length;
+
+      }
+
+      noteEl.innerHTML =
+        `<strong>Nota a margine:</strong> ${notes[noteIndex]}`;
+
+    }
+
+    function cycleNote() {
+      renderNote(noteIndex + 1);
+    }
+
+    function getTotalPages(folders) {
+
+      let totalPages = 0;
+
+      folders.forEach(folder => {
+
+        const rawCount =
+          folder.dataset.photoCount ||
+          folder.dataset.count ||
+          folder.dataset.pages ||
+          folder.getAttribute(
+            "data-photos"
+          );
+
+        if (
+          rawCount &&
+          !Number.isNaN(
+            Number(rawCount)
+          )
+        ) {
+
+          totalPages +=
+            Number(rawCount);
+
+          return;
         }
 
-        function cycleNote() {
-          renderNote(noteIndex + 1);
-        }
+        const countBadge =
+          folder.querySelector(
+            "[data-photo-count], .photo-count, .folder-count"
+          );
 
-        function getTotalPages(folders) {
-          let totalPages = 0;
+        if (countBadge) {
 
-          folders.forEach((folder) => {
-            const rawCount =
-              folder.dataset.photoCount ||
-              folder.dataset.count ||
-              folder.dataset.pages ||
-              folder.getAttribute("data-photos");
+          const parsed =
+            parseInt(
+              (
+                countBadge.textContent ||
+                ""
+              ).replace(/\D+/g, ""),
+              10
+            );
 
-            if (rawCount && !Number.isNaN(Number(rawCount))) {
-              totalPages += Number(rawCount);
-              return;
-            }
+          if (
+            !Number.isNaN(parsed) &&
+            parsed > 0
+          ) {
 
-            const countBadge = folder.querySelector("[data-photo-count], .photo-count, .folder-count");
-            if (countBadge) {
-              const parsed = parseInt((countBadge.textContent || "").replace(/\D+/g, ""), 10);
-              if (!Number.isNaN(parsed) && parsed > 0) {
-                totalPages += parsed;
-                return;
-              }
-            }
-
-            const imgs = folder.querySelectorAll("img");
-            if (imgs.length > 1) {
-              totalPages += imgs.length;
-            }
-          });
-
-          if (!totalPages && mosaicGrid) {
-            const mosaicImgs = mosaicGrid.querySelectorAll("img").length;
-            if (mosaicImgs > 0) {
-              totalPages = mosaicImgs;
-            }
-          }
-
-          return totalPages;
-        }
-
-        function updateCounter() {
-          const folders = foldersContainer.querySelectorAll(".folder-preview");
-          const albumCount = folders.length;
-          const totalPages = getTotalPages(folders);
-
-          if (!albumCount) {
-            counterEl.textContent = "Archivio in ascolto";
+            totalPages += parsed;
             return;
+
           }
 
-          const chapterLabel = albumCount === 1 ? "capitolo" : "capitoli";
-          const pageLabel = totalPages === 1 ? "pagina" : "pagine";
-
-          counterEl.textContent =
-            totalPages > 0
-              ? `${albumCount} ${chapterLabel} · ${totalPages} ${pageLabel}`
-              : `${albumCount} ${chapterLabel} aperti`;
         }
 
-        noteEl.addEventListener("click", cycleNote);
-        noteEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            cycleNote();
-          }
-        });
+        const imgs =
+          folder.querySelectorAll(
+            "img"
+          );
 
-        const observer = new MutationObserver(updateCounter);
-        observer.observe(foldersContainer, { childList: true, subtree: true, attributes: true });
-
-        if (mosaicGrid) {
-          new MutationObserver(updateCounter).observe(mosaicGrid, { childList: true, subtree: true });
+        if (imgs.length > 1) {
+          totalPages += imgs.length;
         }
 
-        if (modalEl) {
-          new MutationObserver(() => {
-            if (!modalEl.classList.contains("hidden")) {
-              renderNote(1);
-            }
-          }).observe(modalEl, { attributes: true, attributeFilter: ["class"] });
-        }
-
-        if (mosaicEl) {
-          new MutationObserver(() => {
-            if (mosaicEl.classList.contains("open") && !mosaicEl.classList.contains("hidden")) {
-              renderNote(3);
-            }
-          }).observe(mosaicEl, { attributes: true, attributeFilter: ["class"] });
-        }
-
-        renderNote(0);
-        updateCounter();
       });
-    })();
-  </script>
+
+      if (
+        !totalPages &&
+        mosaicGrid
+      ) {
+
+        const mosaicImgs =
+          mosaicGrid.querySelectorAll(
+            "img"
+          ).length;
+
+        if (
+          mosaicImgs > 0
+        ) {
+          totalPages = mosaicImgs;
+        }
+
+      }
+
+      return totalPages;
+
+    }
+
+    function updateCounter() {
+
+      const folders =
+        foldersContainer.querySelectorAll(
+          ".folder-preview"
+        );
+
+      const chapterCount =
+        folders.length;
+
+      const totalPages =
+        getTotalPages(folders);
+
+      counterEl.innerHTML = `
+        <span class="archive-stat">
+          ${chapterCount}
+          <small>CAPITOLI APERTI</small>
+        </span>
+
+        <span
+          class="archive-separator"
+          aria-hidden="true">
+          ✦
+        </span>
+
+        <span class="archive-stat">
+          ${totalPages}
+          <small>PAGINE SCRITTE</small>
+        </span>
+      `;
+
+    }
+
+    noteEl.addEventListener(
+      "click",
+      cycleNote
+    );
+
+    noteEl.addEventListener(
+      "keydown",
+      (e) => {
+
+        if (
+          e.key === "Enter" ||
+          e.key === " "
+        ) {
+
+          e.preventDefault();
+          cycleNote();
+
+        }
+
+      }
+    );
+
+    const observer =
+      new MutationObserver(
+        updateCounter
+      );
+
+    observer.observe(
+      foldersContainer,
+      {
+        childList: true,
+        subtree: true,
+        attributes: true
+      }
+    );
+
+    if (mosaicGrid) {
+
+      new MutationObserver(
+        updateCounter
+      ).observe(
+        mosaicGrid,
+        {
+          childList: true,
+          subtree: true
+        }
+      );
+
+    }
+
+    if (modalEl) {
+
+      new MutationObserver(
+        () => {
+
+          if (
+            !modalEl.classList.contains(
+              "hidden"
+            )
+          ) {
+
+            renderNote(1);
+
+          }
+
+        }
+      ).observe(
+        modalEl,
+        {
+          attributes: true,
+          attributeFilter: ["class"]
+        }
+      );
+
+    }
+
+    if (mosaicEl) {
+
+      new MutationObserver(
+        () => {
+
+          if (
+            mosaicEl.classList.contains(
+              "open"
+            ) &&
+            !mosaicEl.classList.contains(
+              "hidden"
+            )
+          ) {
+
+            renderNote(3);
+
+          }
+
+        }
+      ).observe(
+        mosaicEl,
+        {
+          attributes: true,
+          attributeFilter: ["class"]
+        }
+      );
+
+    }
+
+    renderNote(0);
+    updateCounter();
+
+  });
+})();
+</script>
 
 </body>
 
