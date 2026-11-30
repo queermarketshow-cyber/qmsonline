@@ -3395,33 +3395,30 @@ a.sost-card.sost-cta:focus-visible {
   border-left-color:
     var(--primary-color);
 }
-.archive-counter {
+.archive-counter{
 
-  display: flex;
+  margin-top:3rem;
 
-  align-items: flex-start;
+  display:flex;
 
-  gap: 3rem;
+  align-items:flex-start;
 
-  margin-top: 2rem;
+  gap:3rem;
 
-  margin-bottom: 2rem;
+  flex-wrap:wrap;
 }
-.archive-stat {
+.archive-stat{
 
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: flex-start;
+  color:var(--accent-pink);
 
   font-size:
-    clamp(4rem, 10vw, 8rem);
+    clamp(4rem,10vw,8rem);
 
-  line-height: .85;
+  line-height:.8;
 
-  font-weight: 900;
+  font-weight:900;
 }
+
 .archive-stat small {
 
   margin-top: .5rem;
