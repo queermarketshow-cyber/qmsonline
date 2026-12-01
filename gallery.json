@@ -2,7 +2,7 @@
   "folders": [
     {
       "id": "body-on-sale",
-      "name": "Body-on-Sale",
+      "name": "Body on Sale",
       "title": "Body on Sale",
       "path": "images/gallery/Body-on-Sale",
       "cover": "398079767_1373002739966694_4240371373324513662.webp",
@@ -33,7 +33,7 @@
     },
     {
       "id": "carnival-cinemaelio",
-      "name": "Carnival-CinemaElio",
+      "name": "Carnival CinemaElio",
       "title": "Carnival – Cinema Elio",
       "path": "images/gallery/Carnival-CinemaElio",
       "cover": "485147961_18024585071654595_6026997714621579814.webp",
@@ -50,7 +50,7 @@
     },
     {
       "id": "festa-del-cinema-del-reale-e-dell-irreale",
-      "name": "festa-del-cinema-del-reale-e-dell-irreale",
+      "name": "Festa del Cinema del Reale e dell'Irreale",
       "title": "Festa del Cinema del Reale e dell'Irreale",
       "path": "images/gallery/festa-del-cinema-del-reale-e-dell-irreale",
       "cover": "482639231_18023045606654595_7275075549949275186.webp",
@@ -74,7 +74,7 @@
     },
     {
       "id": "halloween-live75",
-      "name": "Halloween-Live75",
+      "name": "Halloween Live75",
       "title": "Halloween – Live75",
       "path": "images/gallery/Halloween-Live75",
       "cover": "399234396_298957993049012_1587696970255306022.webp",
@@ -94,7 +94,7 @@
     },
     {
       "id": "introducing-qms-zei",
-      "name": "introducing-QMS-ZEI",
+      "name": "Introducing QMS – ZEI",
       "title": "Introducing QMS – ZEI",
       "path": "images/gallery/introducing-QMS-ZEI",
       "cover": "281361102_549384046704245_5348836299179928236.webp",
@@ -133,7 +133,7 @@
     },
     {
       "id": "ordafest-2024",
-      "name": "Ordafest-2024",
+      "name": "Ordafest 2024",
       "title": "Ordafest 2024",
       "path": "images/gallery/Ordafest-2024",
       "cover": "453448716_505750998697903_4175446922477215165.webp",
@@ -174,7 +174,7 @@
     },
     {
       "id": "presentazioni-e-panel",
-      "name": "presentazioni-e-panel",
+      "name": "Presentazioni e Panel",
       "title": "Presentazioni e Panel",
       "path": "images/gallery/presentazioni-e-panel",
       "cover": "483054409_18023547815654595_4904129419577498443.webp",
@@ -187,8 +187,8 @@
     },
     {
       "id": "qms-irreale-surreale",
-      "name": "QMS-Irreale-Surreale",
-      "title": "QMS – Irreale Surreale",
+      "name": "Irreale Surreale",
+      "title": "Irreale Surreale",
       "path": "images/gallery/QMS-Irreale-Surreale",
       "cover": "461969302_552531160763998_4637642286178413033.webp",
       "year": null,
@@ -209,8 +209,8 @@
     },
     {
       "id": "qms-live75",
-      "name": "QMS-Live75",
-      "title": "QMS – Live75",
+      "name": "Live75",
+      "title": "Live75",
       "path": "images/gallery/QMS-Live75",
       "cover": "327832399_927410408571156_8007450137251921216.webp",
       "year": null,
@@ -240,12 +240,12 @@
     },
     {
       "id": "qms-melcarne",
-      "name": "QMS-Melcarne",
-      "title": "QMS – Melcarne",
+      "name": "Melcarne",
+      "title": "Melcarne",
       "path": "images/gallery/QMS-Melcarne",
       "cover": "296354658_112696984770013_5884375910964277685.webp",
       "year": null,
-      "altText": "Anteprima galleria QMS – Melcarne",
+      "altText": "Anteprima galleria Melcarne",
       "images": [
         "296354658_112696984770013_5884375910964277685.webp",
         "296412238_169976095534967_9130301426699100612.webp",
@@ -262,7 +262,7 @@
     },
     {
       "id": "qms-x-tuf",
-      "name": "QMS-x-TUF",
+      "name": "QMS x TUF",
       "title": "QMS x TUF",
       "path": "images/gallery/QMS-x-TUF",
       "cover": "310304268_621045986310913_5409137623261278808.webp",
@@ -282,7 +282,7 @@
     },
     {
       "id": "queer-for-pali-1",
-      "name": "Queer-for-Pali-1",
+      "name": "Queer for Pali 1",
       "title": "Queer for Pali 1",
       "path": "images/gallery/Queer-for-Pali-1",
       "cover": "429563466_763077669094536_2681180055974213681.webp",
@@ -327,7 +327,7 @@
     },
     {
       "id": "takeover-progetto",
-      "name": "Takeover-Progetto",
+      "name": "Takeover Progetto",
       "title": "Takeover Progetto",
       "path": "images/gallery/Takeover-Progetto",
       "cover": "491441297_18499597177053783_7583127437079360517.webp",
@@ -344,7 +344,7 @@
     },
     {
       "id": "tombolata-crocevia",
-      "name": "Tombolata-Crocevia",
+      "name": "Tombolata Crocevia",
       "title": "Tombolata Crocevia",
       "path": "images/gallery/Tombolata-Crocevia",
       "cover": "417182780_1026776391717016_4776005013569132826.webp",
@@ -364,7 +364,7 @@
     },
     {
       "id": "beatnik-campobasso",
-      "name": "Beatnik-Campobasso",
+      "name": "Beatnik Campobasso",
       "title": "Beatnik – Campobasso",
       "path": "images/gallery/Beatnik-Campobasso",
       "cover": "photo_2026-02-19_16-04-13.jpg",
@@ -386,7 +386,7 @@
     },
     {
       "id": "femminile-singolare",
-      "name": "femminile-singolare",
+      "name": "Femminile Singolare",
       "title": "Femminile Singolare",
       "path": "images/gallery/femminile-singolare",
       "cover": "photo_2026-02-19_16-05-41.jpg",
