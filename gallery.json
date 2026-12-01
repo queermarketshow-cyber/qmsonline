@@ -1,39 +1,13 @@
 {
   "folders": [
     {
-      "name": "ARTIST3",
-      "path": "images/gallery/ARTIST3",
-      "images": [
-        "alister1.jpg",
-        "alister2.jpg",
-        "alister3.jpg",
-        "alister4.jpg",
-        "franz1.jpg",
-        "franz2.jpg",
-        "franz3.jpg",
-        "franz4.jpg",
-        "franz5.jpg",
-        "franz6.jpg",
-        "lela1.jpg",
-        "lela2.jpg",
-        "lela3.jpg",
-        "lela4.jpg",
-        "porcahontas.jpeg",
-        "rebel1.jpg",
-        "rebel2.jpg",
-        "rebel3.jpg",
-        "rebel4.jpg",
-        "srosa.jpeg",
-        "thespoiled.jpeg",
-        "wilma1.jpg",
-        "wilma2.jpg",
-        "wilma3.jpg",
-        "wilma4.jpg"
-      ]
-    },
-    {
+      "id": "body-on-sale",
       "name": "Body-on-Sale",
+      "title": "Body on Sale",
       "path": "images/gallery/Body-on-Sale",
+      "cover": "398079767_1373002739966694_4240371373324513662.webp",
+      "year": null,
+      "altText": "Anteprima galleria Body on Sale",
       "images": [
         "398079767_1373002739966694_4240371373324513662.webp",
         "398171194_882161026757327_8404968729582249176.webp",
@@ -58,8 +32,13 @@
       ]
     },
     {
+      "id": "carnival-cinemaelio",
       "name": "Carnival-CinemaElio",
+      "title": "Carnival – Cinema Elio",
       "path": "images/gallery/Carnival-CinemaElio",
+      "cover": "485147961_18024585071654595_6026997714621579814.webp",
+      "year": null,
+      "altText": "Anteprima galleria Carnival – Cinema Elio",
       "images": [
         "485147961_18024585071654595_6026997714621579814.webp",
         "485186278_18024585080654595_8215715046889029022.webp",
@@ -70,8 +49,13 @@
       ]
     },
     {
+      "id": "festa-del-cinema-del-reale-e-dell-irreale",
       "name": "festa-del-cinema-del-reale-e-dell-irreale",
+      "title": "Festa del Cinema del Reale e dell'Irreale",
       "path": "images/gallery/festa-del-cinema-del-reale-e-dell-irreale",
+      "cover": "482639231_18023045606654595_7275075549949275186.webp",
+      "year": null,
+      "altText": "Anteprima galleria Festa del Cinema del Reale e dell'Irreale",
       "images": [
         "482639231_18023045606654595_7275075549949275186.webp",
         "482689053_18023045660654595_4925615241500057666.webp",
@@ -89,8 +73,13 @@
       ]
     },
     {
+      "id": "halloween-live75",
       "name": "Halloween-Live75",
+      "title": "Halloween – Live75",
       "path": "images/gallery/Halloween-Live75",
+      "cover": "399234396_298957993049012_1587696970255306022.webp",
+      "year": null,
+      "altText": "Anteprima galleria Halloween – Live75",
       "images": [
         "399234396_298957993049012_1587696970255306022.webp",
         "399277424_1337589893786194_821078982580504774.webp",
@@ -104,8 +93,13 @@
       ]
     },
     {
+      "id": "introducing-qms-zei",
       "name": "introducing-QMS-ZEI",
+      "title": "Introducing QMS – ZEI",
       "path": "images/gallery/introducing-QMS-ZEI",
+      "cover": "281361102_549384046704245_5348836299179928236.webp",
+      "year": null,
+      "altText": "Anteprima galleria Introducing QMS – ZEI",
       "images": [
         "281361102_549384046704245_5348836299179928236.webp",
         "281397080_1079131139306419_7753451351892644311.webp",
@@ -118,8 +112,13 @@
       ]
     },
     {
+      "id": "lupride",
       "name": "LuPride",
+      "title": "LuPride",
       "path": "images/gallery/LuPride",
+      "cover": "361718888_3621233944757560_1412613586172790056.webp",
+      "year": null,
+      "altText": "Anteprima galleria LuPride",
       "images": [
         "361718888_3621233944757560_1412613586172790056.webp",
         "361731624_1008839726924860_1672415168848510532.webp",
@@ -133,8 +132,13 @@
       ]
     },
     {
+      "id": "ordafest-2024",
       "name": "Ordafest-2024",
+      "title": "Ordafest 2024",
       "path": "images/gallery/Ordafest-2024",
+      "cover": "453448716_505750998697903_4175446922477215165.webp",
+      "year": 2024,
+      "altText": "Anteprima galleria Ordafest 2024",
       "images": [
         "453448716_505750998697903_4175446922477215165.webp",
         "453457810_1839857026510190_7238680736196178775.webp",
@@ -149,8 +153,13 @@
       ]
     },
     {
+      "id": "pornoinverno",
       "name": "PORNOINVERNO",
+      "title": "Pornoinverno",
       "path": "images/gallery/PORNOINVERNO",
+      "cover": "283451130_342293054512258_1576503598947847160.webp",
+      "year": null,
+      "altText": "Anteprima galleria Pornoinverno",
       "images": [
         "283451130_342293054512258_1576503598947847160.webp",
         "283871641_2974339192866705_36789291678441908.webp",
@@ -164,16 +173,26 @@
       ]
     },
     {
+      "id": "presentazioni-e-panel",
       "name": "presentazioni-e-panel",
+      "title": "Presentazioni e Panel",
       "path": "images/gallery/presentazioni-e-panel",
+      "cover": "483054409_18023547815654595_4904129419577498443.webp",
+      "year": null,
+      "altText": "Anteprima galleria Presentazioni e Panel",
       "images": [
         "483054409_18023547815654595_4904129419577498443.webp",
         "483464687_18023547824654595_7685620200894293976_n..webp"
       ]
     },
     {
+      "id": "qms-irreale-surreale",
       "name": "QMS-Irreale-Surreale",
+      "title": "QMS – Irreale Surreale",
       "path": "images/gallery/QMS-Irreale-Surreale",
+      "cover": "461969302_552531160763998_4637642286178413033.webp",
+      "year": null,
+      "altText": "Anteprima galleria QMS – Irreale Surreale",
       "images": [
         "461969302_552531160763998_4637642286178413033.webp",
         "461980249_1239920623710571_7516469990326007324.webp",
@@ -189,8 +208,13 @@
       ]
     },
     {
+      "id": "qms-live75",
       "name": "QMS-Live75",
+      "title": "QMS – Live75",
       "path": "images/gallery/QMS-Live75",
+      "cover": "327832399_927410408571156_8007450137251921216.webp",
+      "year": null,
+      "altText": "Anteprima galleria QMS – Live75",
       "images": [
         "327832399_927410408571156_8007450137251921216.webp",
         "336484885_910159693648497_4752764712398557984.webp",
@@ -215,8 +239,13 @@
       ]
     },
     {
+      "id": "qms-melcarne",
       "name": "QMS-Melcarne",
+      "title": "QMS – Melcarne",
       "path": "images/gallery/QMS-Melcarne",
+      "cover": "296354658_112696984770013_5884375910964277685.webp",
+      "year": null,
+      "altText": "Anteprima galleria QMS – Melcarne",
       "images": [
         "296354658_112696984770013_5884375910964277685.webp",
         "296412238_169976095534967_9130301426699100612.webp",
@@ -232,8 +261,13 @@
       ]
     },
     {
+      "id": "qms-x-tuf",
       "name": "QMS-x-TUF",
+      "title": "QMS x TUF",
       "path": "images/gallery/QMS-x-TUF",
+      "cover": "310304268_621045986310913_5409137623261278808.webp",
+      "year": null,
+      "altText": "Anteprima galleria QMS x TUF",
       "images": [
         "310304268_621045986310913_5409137623261278808.webp",
         "310307539_3358404917721567_3132557771654295350.webp",
@@ -246,9 +280,14 @@
         "310778195_148413491219909_1890608247721988424.webp"
       ]
     },
-        {
+    {
+      "id": "queer-for-pali-1",
       "name": "Queer-for-Pali-1",
+      "title": "Queer for Pali 1",
       "path": "images/gallery/Queer-for-Pali-1",
+      "cover": "429563466_763077669094536_2681180055974213681.webp",
+      "year": null,
+      "altText": "Anteprima galleria Queer for Pali 1",
       "images": [
         "429563466_763077669094536_2681180055974213681.webp",
         "429567661_1163550678138793_6790792488623271053.webp",
@@ -267,8 +306,13 @@
       ]
     },
     {
+      "id": "radicifuturae",
       "name": "RadiciFuturae",
+      "title": "Radici Futurae",
       "path": "images/gallery/RadiciFuturae",
+      "cover": "372367115_875515023997237_311622140234933551.webp",
+      "year": null,
+      "altText": "Anteprima galleria Radici Futurae",
       "images": [
         "372367115_875515023997237_311622140234933551.webp",
         "372533921_1687814875020285_9106608315906506948.webp",
@@ -282,8 +326,13 @@
       ]
     },
     {
+      "id": "takeover-progetto",
       "name": "Takeover-Progetto",
+      "title": "Takeover Progetto",
       "path": "images/gallery/Takeover-Progetto",
+      "cover": "491441297_18499597177053783_7583127437079360517.webp",
+      "year": null,
+      "altText": "Anteprima galleria Takeover Progetto",
       "images": [
         "491441297_18499597177053783_7583127437079360517.webp",
         "491443836_18499968301053783_2026830761504608001.webp",
@@ -294,8 +343,13 @@
       ]
     },
     {
+      "id": "tombolata-crocevia",
       "name": "Tombolata-Crocevia",
+      "title": "Tombolata Crocevia",
       "path": "images/gallery/Tombolata-Crocevia",
+      "cover": "417182780_1026776391717016_4776005013569132826.webp",
+      "year": null,
+      "altText": "Anteprima galleria Tombolata Crocevia",
       "images": [
         "417182780_1026776391717016_4776005013569132826.webp",
         "417195336_355398113895506_6619213348540637574.webp",
@@ -309,8 +363,13 @@
       ]
     },
     {
+      "id": "beatnik-campobasso",
       "name": "Beatnik-Campobasso",
+      "title": "Beatnik – Campobasso",
       "path": "images/gallery/Beatnik-Campobasso",
+      "cover": "photo_2026-02-19_16-04-13.jpg",
+      "year": 2026,
+      "altText": "Anteprima galleria Beatnik – Campobasso",
       "images": [
         "photo_2026-02-19_16-04-13.jpg",
         "photo_2026-02-19_16-04-43.jpg",
@@ -326,8 +385,13 @@
       ]
     },
     {
+      "id": "femminile-singolare",
       "name": "femminile-singolare",
+      "title": "Femminile Singolare",
       "path": "images/gallery/femminile-singolare",
+      "cover": "photo_2026-02-19_16-05-41.jpg",
+      "year": 2026,
+      "altText": "Anteprima galleria Femminile Singolare",
       "images": [
         "photo_2026-02-19_16-05-41.jpg",
         "photo_2026-02-19_16-05-46.jpg",
@@ -357,5 +421,5 @@
         "photo_2026-02-19_16-07-57.jpg"
       ]
     }
-]
+  ]
 }
