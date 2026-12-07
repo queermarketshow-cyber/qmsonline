@@ -3483,6 +3483,37 @@ a.sost-card.sost-cta:focus-visible {
     font-size: clamp(1rem, 4vw, 1.4rem);
   }
 }
+.qms-gallery-grid {
+  position: relative;
+}
+
+.qms-gallery-grid h2 {
+  position: absolute;
+
+  top: 2rem;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 150;
+
+  margin: 0;
+
+  width: min(90%, 18ch);
+
+  text-align: center;
+
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 0.9;
+  font-weight: 900;
+  text-transform: uppercase;
+
+  color: #fff;
+
+  text-shadow:
+    3px 3px 0 #000,
+    6px 6px 0 rgba(0,0,0,.5);
+}
 
 /* ============================================================
    ARCHIVIO CURATORIALE V3 & CONTATORE
