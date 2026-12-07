@@ -111,8 +111,8 @@
       <li><a href="#calendario">Eventi</a></li>
       <li><a href="#manifesto">Manifesto</a></li>
       <li><a href="#artiste">Artistə</a></li>
-      <li><a href="#partnership">Collab</a></li>
       <li><a href="#gallery">Galleria</a></li>
+      <li><a href="#partnership">Collab</a></li>
       <li><a href="#sostienici" class="nav-cta">Sostienici</a></li>
       <li><a href="#contatti">Contatti</a></li>
     </ul>
@@ -136,8 +136,8 @@
     <a href="#calendario">Eventi</a>
     <a href="#manifesto">Manifesto</a>
     <a href="#artiste">Artistə</a>
-    <a href="#partnership">Collab</a>
     <a href="#gallery">Galleria</a>
+    <a href="#partnership">Collab</a>
     <a href="#sostienici" class="nav-cta">Sostienici</a>
     <a href="#contatti">Contatti</a>
   </div>
@@ -314,7 +314,70 @@
 
 </section>
 
+<section id="gallery"
+         class="qms-gallery-narrativa chaos scroll-section"
+         aria-label="Galleria fotografica">
 
+  <!-- STRAPPI -->
+  <div class="section-tears" aria-hidden="true">
+    <span class="tear tear-top tear-sporco tear-large"></span>
+    <span class="tear tear-right tear-nero tear-mid"></span>
+  </div>
+
+  <div class="qms-gallery-grid">
+
+    <div class="qms-gallery-images" aria-live="polite"></div>
+
+    <div class="qms-gallery-labels">
+      <div class="label">energia collettiva</div>
+      <div class="label">costruire insieme</div>
+      <div class="label">La cura ci unisce</div>
+      <div class="label">Corpi che resistono</div>
+    </div>
+
+    <a href="archivio.html"
+       class="qms-gallery-archive-link chaos-button">
+      ✦ Mostra tutto ✦
+    </a>
+
+  </div>
+
+</section>
+
+
+
+<!-- Modale Galleria -->
+<div id="galleryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalAlbumTitle">
+  <div class="modal-content">
+    <button type="button" class="close" aria-label="Chiudi galleria">&times;</button>
+
+    <!-- Caption album + fotografi -->
+    <div class="modal-caption">
+      <h3 id="modalAlbumTitle" class="modal-album-title"></h3>
+      <p class="modal-photographer"></p>
+    </div>
+
+    <!-- Griglia immagini della cartella -->
+    <div class="modal-grid"></div>
+
+    <!-- Carosello interno -->
+    <div class="carousel hidden" aria-label="Carosello foto album">
+      <button type="button" class="prev" aria-label="Foto precedente">&#10094;</button>
+      <img class="carousel-img" src="" alt="">
+      <button type="button" class="next" aria-label="Foto successiva">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Anteprima immagine" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button type="button" class="lightbox-prev" aria-label="Immagine precedente" onclick="prevLightbox()">&#10094;</button>
+    <img id="lightbox-img" src="" alt="Immagine ingrandita">
+    <button type="button" class="lightbox-next" aria-label="Immagine successiva" onclick="nextLightbox()">&#10095;</button>
+    <button type="button" class="lightbox-close" aria-label="Chiudi anteprima" onclick="closeLightbox()">×</button>
+  </div>
+</div>
 
 <!-- LA RETE QMS -->
 
@@ -442,73 +505,6 @@
 
 </section>
 
-
-
-<section id="gallery"
-         class="qms-gallery-narrativa chaos scroll-section"
-         aria-label="Galleria fotografica">
-
-  <!-- STRAPPI -->
-  <div class="section-tears" aria-hidden="true">
-    <span class="tear tear-top tear-sporco tear-large"></span>
-    <span class="tear tear-right tear-nero tear-mid"></span>
-  </div>
-
-  <div class="qms-gallery-grid">
-
-    <div class="qms-gallery-images" aria-live="polite"></div>
-
-    <div class="qms-gallery-labels">
-      <div class="label">energia collettiva</div>
-      <div class="label">costruire insieme</div>
-      <div class="label">La cura ci unisce</div>
-      <div class="label">Corpi che resistono</div>
-    </div>
-
-    <a href="archivio.html"
-       class="qms-gallery-archive-link chaos-button">
-      ✦ Mostra tutto ✦
-    </a>
-
-  </div>
-
-</section>
-
-
-
-<!-- Modale Galleria -->
-<div id="galleryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalAlbumTitle">
-  <div class="modal-content">
-    <button type="button" class="close" aria-label="Chiudi galleria">&times;</button>
-
-    <!-- Caption album + fotografi -->
-    <div class="modal-caption">
-      <h3 id="modalAlbumTitle" class="modal-album-title"></h3>
-      <p class="modal-photographer"></p>
-    </div>
-
-    <!-- Griglia immagini della cartella -->
-    <div class="modal-grid"></div>
-
-    <!-- Carosello interno -->
-    <div class="carousel hidden" aria-label="Carosello foto album">
-      <button type="button" class="prev" aria-label="Foto precedente">&#10094;</button>
-      <img class="carousel-img" src="" alt="">
-      <button type="button" class="next" aria-label="Foto successiva">&#10095;</button>
-    </div>
-  </div>
-</div>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Anteprima immagine" onclick="closeLightbox()">
-  <div class="lightbox-inner" onclick="event.stopPropagation()">
-    <button type="button" class="lightbox-prev" aria-label="Immagine precedente" onclick="prevLightbox()">&#10094;</button>
-    <img id="lightbox-img" src="" alt="Immagine ingrandita">
-    <button type="button" class="lightbox-next" aria-label="Immagine successiva" onclick="nextLightbox()">&#10095;</button>
-    <button type="button" class="lightbox-close" aria-label="Chiudi anteprima" onclick="closeLightbox()">×</button>
-  </div>
-</div>
-
 <section id="sostienici"
          class="qms-sostienici-section scroll-section"
          aria-labelledby="sostienici-title">
@@ -606,15 +602,55 @@
   </div>
 
   <div class="contact-left">
+
     <div id="contatti-heading" class="contact-intro">
-      Hai un evento?<br>
-      Una performance?<br>
-      Un delirio?<br>
-      Una fantasia?<br>
-      Un’urgenza queer?<br><br>
-      Scrivici.<br>
-      Siamo qui per questo.
+
+      <h2 class="contact-title">
+        Cosa ti porta qui?
+      </h2>
+
+      <p class="contact-lead">
+        Forse hai qualcosa da proporre.<br>
+        Forse stai cercando qualcosa.<br>
+        Forse entrambe le cose.
+      </p>
+
     </div>
+
+    <div class="contact-paths">
+
+      <article class="contact-path">
+        <span class="path-number">01</span>
+        <p>Ho una performance</p>
+      </article>
+
+      <article class="contact-path">
+        <span class="path-number">02</span>
+        <p>Ho un progetto</p>
+      </article>
+
+      <article class="contact-path">
+        <span class="path-number">03</span>
+        <p>Vorrei partecipare al market</p>
+      </article>
+
+      <article class="contact-path">
+        <span class="path-number">04</span>
+        <p>Vorrei collaborare</p>
+      </article>
+
+      <article class="contact-path">
+        <span class="path-number">05</span>
+        <p>Vorrei dare una mano</p>
+      </article>
+
+      <article class="contact-path">
+        <span class="path-number">06</span>
+        <p>Vorrei iniziare una conversazione</p>
+      </article>
+
+    </div>
+
   </div>
 
   <div class="contact-right">
@@ -651,7 +687,7 @@
       <input id="contact-name"
              type="text"
              name="name"
-             placeholder="Il tuo nome"
+             placeholder="Nome"
              autocomplete="name"
              required>
 
@@ -659,17 +695,19 @@
       <input id="contact-email"
              type="email"
              name="email"
-             placeholder="La tua email"
+             placeholder="Email"
              autocomplete="email"
              required>
 
       <label for="contact-message" class="sr-only">Il tuo messaggio</label>
       <textarea id="contact-message"
                 name="message"
-                placeholder="Scrivi qui il tuo messaggio…"
+                placeholder="Raccontaci cosa hai in mente..."
                 required></textarea>
 
-      <button type="submit">Invia</button>
+      <button type="submit">
+        Invia il messaggio
+      </button>
 
       <p class="form-status"
          role="status"
