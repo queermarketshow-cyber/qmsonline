@@ -5412,7 +5412,7 @@ body::before {
 }
 
 .qms-footer-doc {
-  max-width: 1100px;
+  max-width: 1200px;
 
   margin: 6rem auto 3rem;
   padding: 2rem 1.5rem 0;
@@ -5422,12 +5422,11 @@ body::before {
 
 .qms-footer-top {
   display: flex;
-  gap: 4rem;
   align-items: flex-start;
 }
 
 .qms-footer-brand {
-  max-width: 30ch;
+  max-width: 32ch;
 }
 
 .qms-footer-brand strong {
@@ -5435,7 +5434,7 @@ body::before {
 
   margin-bottom: 1rem;
 
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 900;
 }
 
@@ -5446,17 +5445,20 @@ body::before {
 }
 
 .qms-footer-meta {
-  font-size: 0.95rem;
+  margin-left: auto;
+
+  text-align: left;
+
+  font-size: 1rem;
   line-height: 1.6;
-  position: right;
 }
 
 .qms-footer-signoff {
-  margin: 4rem 0 0;
+  margin: 5rem 0 0;
 
   text-align: center;
 
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
   font-weight: 900;
 
   text-transform: uppercase;
@@ -5465,17 +5467,17 @@ body::before {
 }
 
 @media (max-width: 768px) {
-
   .qms-footer-top {
     flex-direction: column;
     gap: 2rem;
   }
 
-  .qms-footer-signoff {
-    margin-top: 3rem;
+  .qms-footer-meta {
+    margin-left: 0;
   }
 }
 
+@media (max-width: 1024px) {
   body::before {
     right: -220px;
 
@@ -5484,3 +5486,4 @@ body::before {
 
     opacity: 0.04;
   }
+}
