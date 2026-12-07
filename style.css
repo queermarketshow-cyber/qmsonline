@@ -5322,3 +5322,86 @@ body.collab-page {
     transform: none;
   }
 }
+.qms-doc-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 2rem;
+
+  display: grid;
+  gap: 1.5rem;
+
+  border-bottom: 3px solid var(--primary-color);
+}
+
+.qms-doc-logo img {
+  width: 90px;
+  height: auto;
+}
+
+.qms-doc-kicker {
+  display: inline-block;
+  margin-bottom: .5rem;
+
+  font-size: .8rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  color: var(--primary-color);
+}
+
+.qms-doc-intro h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: .9;
+  text-transform: uppercase;
+}
+
+.qms-doc-intro p {
+  max-width: 60ch;
+}
+
+.qms-doc-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.qms-doc-nav a {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.qms-footer-doc {
+  margin-top: 6rem;
+  padding: 3rem 1.5rem;
+
+  border-top: 3px solid var(--primary-color);
+}
+
+.qms-footer-doc-content {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.qms-footer-doc-links {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.qms-footer-signoff {
+  margin-top: 2rem;
+  text-align: center;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+  .qms-footer-doc-content {
+    grid-template-columns: 1fr;
+  }
+}
