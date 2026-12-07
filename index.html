@@ -606,7 +606,9 @@
     <div id="contatti-heading" class="contact-intro">
 
       <h2 class="contact-title">
-        Cosa ti porta qui?
+        COSA<br>
+        TI PORTA<br>
+        QUI?
       </h2>
 
       <p class="contact-lead">
@@ -617,37 +619,43 @@
 
     </div>
 
-    <div class="contact-paths">
+    <div class="contact-stickers">
 
-      <article class="contact-path">
-        <span class="path-number">01</span>
-        <p>Ho una performance</p>
-      </article>
+      <button type="button"
+              class="contact-sticker"
+              data-message="Ciao QMS, vorrei proporre una performance.">
+        HO UNA PERFORMANCE
+      </button>
 
-      <article class="contact-path">
-        <span class="path-number">02</span>
-        <p>Ho un progetto</p>
-      </article>
+      <button type="button"
+              class="contact-sticker"
+              data-message="Ciao QMS, vorrei parlarvi di un progetto artistico.">
+        HO UN PROGETTO
+      </button>
 
-      <article class="contact-path">
-        <span class="path-number">03</span>
-        <p>Vorrei partecipare al market</p>
-      </article>
+      <button type="button"
+              class="contact-sticker"
+              data-message="Ciao QMS, vorrei partecipare al market come espositore.">
+        VOGLIO PARTECIPARE AL MARKET
+      </button>
 
-      <article class="contact-path">
-        <span class="path-number">04</span>
-        <p>Vorrei collaborare</p>
-      </article>
+      <button type="button"
+              class="contact-sticker"
+              data-message="Ciao QMS, penso che potremmo costruire qualcosa insieme.">
+        COLLABORIAMO
+      </button>
 
-      <article class="contact-path">
-        <span class="path-number">05</span>
-        <p>Vorrei dare una mano</p>
-      </article>
+      <button type="button"
+              class="contact-sticker"
+              data-message="Ciao QMS, vorrei dare una mano e capire come partecipare.">
+        VOGLIO DARE UNA MANO
+      </button>
 
-      <article class="contact-path">
-        <span class="path-number">06</span>
-        <p>Vorrei iniziare una conversazione</p>
-      </article>
+      <button type="button"
+              class="contact-sticker"
+              data-message="Ciao QMS, vorrei iniziare una conversazione.">
+        PARLIAMONE
+      </button>
 
     </div>
 
@@ -661,19 +669,19 @@
          target="_blank"
          rel="noopener noreferrer"
          aria-label="Instagram di Queer Market Show">
-        <i class="fab fa-instagram" aria-hidden="true"></i>
+        <i class="fab fa-instagram"></i>
       </a>
 
       <a href="https://www.tiktok.com/@queermarket"
          target="_blank"
          rel="noopener noreferrer"
          aria-label="TikTok di Queer Market Show">
-        <i class="fab fa-tiktok" aria-hidden="true"></i>
+        <i class="fab fa-tiktok"></i>
       </a>
 
       <a href="mailto:queermarketshow@gmail.com"
-         aria-label="Scrivi una mail a Queer Market Show">
-        <i class="fas fa-envelope" aria-hidden="true"></i>
+         aria-label="Invia una email">
+        <i class="fas fa-envelope"></i>
       </a>
 
     </div>
@@ -683,30 +691,28 @@
           action="https://formspree.io/f/xbdakywd"
           method="POST">
 
-      <label for="contact-name" class="sr-only">Il tuo nome</label>
+      <label for="contact-name" class="sr-only">Nome</label>
       <input id="contact-name"
              type="text"
              name="name"
              placeholder="Nome"
-             autocomplete="name"
              required>
 
-      <label for="contact-email" class="sr-only">La tua email</label>
+      <label for="contact-email" class="sr-only">Email</label>
       <input id="contact-email"
              type="email"
              name="email"
              placeholder="Email"
-             autocomplete="email"
              required>
 
-      <label for="contact-message" class="sr-only">Il tuo messaggio</label>
+      <label for="contact-message" class="sr-only">Messaggio</label>
       <textarea id="contact-message"
                 name="message"
                 placeholder="Raccontaci cosa hai in mente..."
                 required></textarea>
 
       <button type="submit">
-        Invia il messaggio
+        INVIA
       </button>
 
       <p class="form-status"
@@ -718,6 +724,26 @@
   </div>
 
 </section>
+
+<script>
+document.querySelectorAll('.contact-sticker').forEach(sticker => {
+
+  sticker.addEventListener('click', () => {
+
+    const textarea = document.getElementById('contact-message');
+
+    textarea.value = sticker.dataset.message + '\n\n';
+    textarea.focus();
+
+    textarea.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+  });
+
+});
+</script>
 
 
 
