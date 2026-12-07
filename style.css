@@ -4354,8 +4354,29 @@ a.sost-card.sost-cta:focus-visible {
   text-align: left;
 }
 
+.qms-footer-left {
+  grid-area:left;
+}
+
 .qms-footer-right {
-  text-align: right;
+  grid-area:right;
+
+  justify-self:end;
+}
+
+.qms-footer-signoff {
+  grid-area:signoff;
+
+  justify-self:center;
+
+  margin-top:2rem;
+
+  font-size:clamp(2rem,4vw,4rem);
+  font-weight:900;
+
+  text-transform:uppercase;
+
+  color:var(--accent-pink);
 }
 
 .qms-footer strong {
