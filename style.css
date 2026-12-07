@@ -1351,7 +1351,7 @@ a.poster:focus-visible .sticker {
 
 .featured-event-footer {
   margin-top: 4rem;
-  text-align: center;
+  text-align: right;
 }
 
 .featured-event-footer .sticker-button {
