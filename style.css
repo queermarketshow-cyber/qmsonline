@@ -3250,10 +3250,17 @@ a.sost-card.sost-cta:focus-visible {
 }
 
 .trasparenza-page {
-  max-width: 800px;
-  margin: calc(var(--navbar-height) + 3rem) auto 4rem;
-  padding: 0 1.25rem;
-  color: #ddd;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.trasparenza-page iframe {
+  display: block;
+  width: 100%;
+  min-height: 2400px; /* adatta al form */
+  border: none;
 }
 
 .trasparenza-page h1 {
