@@ -3490,29 +3490,31 @@ a.sost-card.sost-cta:focus-visible {
 .qms-gallery-grid h2 {
   position: absolute;
 
-  top: 2rem;
-  left: 50%;
+  top: -2rem;
+  left: 2rem;
 
-  transform: translateX(-50%);
-
-  z-index: 150;
+  z-index: 180;
 
   margin: 0;
+  padding: 1rem 1.25rem;
 
-  width: min(90%, 18ch);
+  width: clamp(280px, 40vw, 520px);
 
-  text-align: center;
+  background: #000;
+  color: var(--accent-pink);
 
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 0.9;
+  border: 3px solid var(--accent-pink);
+
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 900;
+  line-height: 0.9;
+
   text-transform: uppercase;
+  text-wrap: balance;
 
-  color: #fff;
+  box-shadow: 8px 8px 0 var(--accent-pink);
 
-  text-shadow:
-    3px 3px 0 #000,
-    6px 6px 0 rgba(0,0,0,.5);
+  transform: rotate(-2deg);
 }
 
 /* ============================================================
