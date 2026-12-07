@@ -530,7 +530,7 @@
 
     const nextEvent = upcomingEvents[0];
     if (!nextEvent) {
-      const emptyMarkup = `<p class="empty-state">Stiamo lavorando alla prossima esperienza, nel frattempo sbircia cosa è già successo.</p>`;
+      const emptyMarkup = `<p class="empty-state">Il prossimo appuntamento sta prendendo forma, Torna presto o seguici per scoprire dove ci incontreremo.</p>`;
       containers.forEach((el) => {
         el.innerHTML = emptyMarkup;
       });
