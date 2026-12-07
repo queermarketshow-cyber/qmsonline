@@ -530,7 +530,7 @@
 
     const nextEvent = upcomingEvents[0];
     if (!nextEvent) {
-      const emptyMarkup = `<p class="empty-state">Il prossimo appuntamento sta prendendo forma, Torna presto o seguici per scoprire dove ci incontreremo.</p>`;
+      const emptyMarkup = `<p class="empty-state">Il prossimo appuntamento sta prendendo forma, torna presto o seguici per scoprire dove ci incontreremo.</p>`;
       containers.forEach((el) => {
         el.innerHTML = emptyMarkup;
       });
@@ -608,7 +608,7 @@
     if (!dom.monthContainer) return;
 
     if (!monthGroups.length) {
-      dom.monthContainer.innerHTML = `<p class="empty-state">Nessun evento futuro in programma al momento.</p>`;
+      dom.monthContainer.innerHTML = `<p class="empty-state">Il prossimo appuntamento sta prendendo forma, torna presto o seguici per scoprire dove ci incontreremo.</p>`;
       if (dom.prevMonthBtn) dom.prevMonthBtn.disabled = true;
       if (dom.nextMonthBtn) dom.nextMonthBtn.disabled = true;
       return;
@@ -634,7 +634,7 @@
     if (!dom.mobileCarousel) return;
 
     if (!monthGroups.length) {
-      dom.mobileCarousel.innerHTML = `<p class="empty-state">Nessun evento futuro disponibile.</p>`;
+      dom.mobileCarousel.innerHTML = `<p class="empty-state">Il prossimo appuntamento sta prendendo forma, torna presto o seguici per scoprire dove ci incontreremo.</p>`;
       if (dom.mobileDots) dom.mobileDots.innerHTML = "";
       if (dom.mobilePrevBtn) dom.mobilePrevBtn.disabled = true;
       if (dom.mobileNextBtn) dom.mobileNextBtn.disabled = true;
