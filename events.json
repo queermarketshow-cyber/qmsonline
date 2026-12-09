@@ -736,7 +736,8 @@
     "recurringWeekdays": [],
     "specificDates": ["2026-12-20", "2026-12-27", "2027-01-03"],
     "location": "Too Much, Lecce",
-    "image": "",
+    "venueUrl": "https://share.google/4E3GtYQtnXRwnY1XP",
+    "freeEntry": true,
     "image": "images/TBACARD.jpg",
     "categories": ["giochi", "performance"]
   }
