@@ -755,9 +755,9 @@
     "categories": ["giochi", "performance"]
   },
   {
-    "id": "event-2026-01-03-tombolet-cabaret",
+    "id": "event-2027-01-03-tombolet-cabaret",
     "title": "TBA",
-    "start": "2026-01-03",
+    "start": "2027-01-03",
     "end": null,
     "recurringWeekdays": [],
     "specificDates": [],
@@ -767,5 +767,4 @@
     "image": "images/TBACARD.jpg",
     "categories": ["giochi", "performance"]
   }
-  
 ]
