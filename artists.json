@@ -178,6 +178,18 @@
     "path": "images/artist3/ospiti",
     "images": ["blackmamba.jpeg"],
     "cover": "blackmamba.jpeg"
+  },
+  {
+    "id": "sarabrown",
+    "name": "Sara Brown",
+    "role": "Drag, Music, Cabaret",
+    "bio_short": "Sara Brown: cantante, MC, performer e fondatrice di IL MONSTRO, 17 anni nel cabaret internazionale.",
+    "bio_long": "Sara Brown ha costruito una voce unica nel cabaret contemporaneo, contribuendo attivamente alla sua rinascita a Barcellona. Cantante, MC, ballerina di jazz e pole dance, trasformista, formatrice di clown e fondatrice della casa di produzione di varietà e performance IL MONSTRO (@il__monstro). Con l’anima provinciale, lo sguardo internazionale, un forte impegno comunitario e 17 anni di carriera sul palco, il suo lavoro si è sviluppato tra Spagna, Italia, Portogallo, Germania, Francia, Brasile, Regno Unito e Stati Uniti.",
+    "instagram": "https://www.instagram.com/sssarabrown/",
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["sarabrown.jpg"],
+    "cover": "sarabrown.jpg"
   }
 
 ]
