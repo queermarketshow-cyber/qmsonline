@@ -142,6 +142,19 @@
     "path": "images/artist3/ospiti",
     "images": ["kaste.jpg"],
     "cover": "kaste.jpg"
+  },
+  {
+    "id": "Nozuma",
+    "name": "Nozuma",
+    "role": "fire performer, dancer, circus artist",
+    "bio_short": "Nozuma (Simone Antonaci), ballerino e circense: fonde danza, fuoco e contact nel suo contact flow.",
+    "bio_long": "Simone Antonaci in arte Nozuma. 
+Artista polivalente, inizia la sua carriera artistica come ballerino, sperimentando danza classica moderna contemporanea breaking hip-hop e Krump, acquisendo le conoscenze adatte a creare il suo stile. Spinto dalla necessità di esplorare in campo artistico, si unisce ad una compagnia di circo moderno per diversi anni, maturando l'intento di unire l'armonia del fuoco e del contact a quella della danza che lui definisce contact flow. Un viaggio che trasporta ed accompagna gli spettatori nel proprio universo manipolando le fiamme che accompagnano l'anima durante il suo cammino.",
+    "instagram": "https://www.instagram.com/simone_antonaci/"
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["Nozuma.jpeg"],
+    "cover": "Nozuma.jpeg"
   }
 
 ]
