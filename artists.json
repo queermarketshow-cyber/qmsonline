@@ -106,6 +106,18 @@
     "path": "images/artist3/ospiti",
     "images": ["porcahontas.jpeg"],
     "cover": "porcahontas.jpeg"
+  },
+  {
+    "id": "Dimaggio",
+    "name": "Dimaggio",
+    "role": "Band/Music",
+    "bio_short": "Progetto del cantautore leccese Riccardo Roma: canzoni intime e politiche radicate nella scena queer.",
+    "bio_long": "Dimaggio è il progetto del cantautore leccese Riccardo Roma, classe 2003. La sua scrittura nasce dall’intreccio tra esperienza personale, urgenza espressiva e coscienza politica: canzoni che trasformano vissuto, identità e lotta in racconto. Tra studi in canto pop al Conservatorio di Bergamo e attivismo nel collettivo Metanoia, Dimaggio porta avanti una voce autoriale nitida, radicata anche nella comunità queer.",
+    "instagram": "https://www.instagram.com/dimaggio.ssb/",
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["dimaggio.jpeg"],
+    "cover": "dimaggio.jpeg"
   } 
 
 ]
