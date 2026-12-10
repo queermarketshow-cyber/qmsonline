@@ -218,8 +218,18 @@
     }
 
     function cycleNote() {
-      renderNote(noteIndex + 1);
-    }
+       let nextIndex;
+       do {
+        nextIndex = Math.floor(
+          Math.random() * notes.length
+        );
+      } while (
+        notes.length > 1 &&
+        nextIndex === noteIndex
+      );
+
+  renderNote(nextIndex);
+}
 
     noteEl.addEventListener(
       "click",
