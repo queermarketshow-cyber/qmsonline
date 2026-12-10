@@ -659,11 +659,28 @@
       true
     );
   }
+  function shuffleArray(array) {
+  const arr = [...array];
+
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+
+  return arr;
+}
 
   async function init() {
     const dom = getDom();
     bindEventsOnce();
-    state.artists = await loadArtistsData();
+    const artists = await loadArtistsData();
+    const residents = artists.filter(a => a.type === "resident");
+    const guests = shuffleArray(
+      artists.filter(a => a.type === "guest")
+    );
+
+state.artists = [...residents, ...guests];
     renderHomeResidents(dom);
     renderAllArtistsPage(dom);
   }
