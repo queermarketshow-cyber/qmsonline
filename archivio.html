@@ -157,7 +157,7 @@
   <script src="assets/js/gallery-folders.js" defer></script>
   <script src="assets/js/mosaic-gallery.js" defer></script>
 
-  <script defer>
+<script>
 (() => {
   "use strict";
 
@@ -196,7 +196,7 @@
       "le fotografie non chiudono una serata: la lasciano aperta a chi guarda dopo."
     ];
 
-    let noteIndex = 0;
+    let noteIndex = -1;
 
     function renderNote(nextIdx) {
 
@@ -217,23 +217,27 @@
         `<strong>Nota a margine:</strong> ${notes[noteIndex]}`;
     }
 
-    function cycleNote() {
-       let nextIndex;
-       do {
+    function randomNote() {
+
+      let nextIndex;
+
+      do {
+
         nextIndex = Math.floor(
           Math.random() * notes.length
         );
+
       } while (
         notes.length > 1 &&
         nextIndex === noteIndex
       );
 
-  renderNote(nextIndex);
-}
+      renderNote(nextIndex);
+    }
 
     noteEl.addEventListener(
       "click",
-      cycleNote
+      randomNote
     );
 
     noteEl.addEventListener(
@@ -246,7 +250,7 @@
         ) {
 
           e.preventDefault();
-          cycleNote();
+          randomNote();
 
         }
 
@@ -295,7 +299,7 @@
           )
         ) {
 
-          renderNote(1);
+          randomNote();
 
         }
 
@@ -322,7 +326,7 @@
           )
         ) {
 
-          renderNote(3);
+          randomNote();
 
         }
 
@@ -336,7 +340,11 @@
 
     }
 
-    renderNote(0);
+    /* --------------------------------
+       NOTA INIZIALE CASUALE
+    -------------------------------- */
+
+    randomNote();
 
     if (
       typeof updateArchiveCounter ===
