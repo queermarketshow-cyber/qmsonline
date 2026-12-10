@@ -110,7 +110,7 @@
   {
     "id": "Dimaggio",
     "name": "Dimaggio",
-    "role": "Band/Music",
+    "role": "Music",
     "bio_short": "Progetto del cantautore leccese Riccardo Roma: canzoni intime e politiche radicate nella scena queer.",
     "bio_long": "Dimaggio è il progetto del cantautore leccese Riccardo Roma, classe 2003. La sua scrittura nasce dall’intreccio tra esperienza personale, urgenza espressiva e coscienza politica: canzoni che trasformano vissuto, identità e lotta in racconto. Tra studi in canto pop al Conservatorio di Bergamo e attivismo nel collettivo Metanoia, Dimaggio porta avanti una voce autoriale nitida, radicata anche nella comunità queer.",
     "instagram": "https://www.instagram.com/dimaggio.ssb/",
@@ -118,6 +118,30 @@
     "path": "images/artist3/ospiti",
     "images": ["dimaggio.jpg"],
     "cover": "dimaggio.jpg"
-  } 
+  },
+  {
+    "id": "Paulalovely",
+    "name": "Paula Lovely",
+    "role": "Drag Performer, Music",
+    "bio_short": "Paula Lovely è artista e dragtivist: unisce musica, performance art, sieroattivismo e KaraLovely queer.",
+    "bio_long": "Paula Lovely è un’artista e dragtivist che spazia dall’intrattenimento musicale alla performance art senza fare una piega. In drag o no, dovunque sia possibile, sempre. Parte della sua ricerca nasce dall’esigenza di portare i corpi e le storie sieropositive fuori dai margini, trasformando il silenzio in confronto diretto e portando alla luce la potenza straordinaria nascosta nella vulnerabilità umana. Tra i suoi lavori di performance art principali ci sono #HIVisible, Sangue del mio Sangue, e GL0RY, performance intima one-on-one premiata sia al Reykjavík Fringe Festival che allo Stockholm Fringe Festival. In Italia, Portogallo – dove nel 2019 è stata madrina del Pride di Lisbona – e ora Islanda, oltre a mischiare il sieroattivismo con tutto il resto, ospita i suoi KaraLovely, serate di karaoke queer attorno a cui si riunisce inevitabilmente tutta la comunità locale, libera di esprimersi completamente in tutte le sue forme in uno spazio familiare e protetto.",
+    "instagram": "https://www.instagram.com/paula_lovely_gorgeous/",
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["paulalovely.jpg"],
+    "cover": "paulalovely.jpg"
+  },
+  {
+    "id": "kaste",
+    "name": "Kaste",
+    "role": "DJ",
+    "bio_short": "DJ old school dal 2009 nei locali del Salento: groove ipnotici e bassi profondi tra Minimal, House e Techno.",
+    "bio_long": "Dj vecchia scuola , ha iniziato nel 2009  , facendosi strada tra i vari locali del Salento con  sonorità che variano della Minimal, Deep House ,  House fino  ad arrivare alla Techno . Un viaggio tra groove ipnotici, ritmi avvolgenti e bassi profondi, per lasciarsi andare alla  buona musica 🎧",
+    "instagram": "https://www.instagram.com/kasteee/",
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["kaste.jpg"],
+    "cover": "kaste.jpg"
+  }
 
 ]
