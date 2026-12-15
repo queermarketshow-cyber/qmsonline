@@ -730,7 +730,7 @@
   },
    {
     "id": "event-2026-12-20-tombolet-cabaret",
-    "title": "TBA",
+    "title": "Tombolet Cabaret",
     "start": "2026-12-20",
     "end": null,
     "recurringWeekdays": [],
@@ -738,12 +738,12 @@
     "location": "Too Much, Lecce",
     "venueUrl": "https://share.google/4E3GtYQtnXRwnY1XP",
     "freeEntry": true,
-    "image": "images/TBACARD.jpg",
+    "image": "images/eventi/tomboletcabaret2627.jpg",
     "categories": ["giochi", "performance"]
   },
   {
     "id": "event-2026-12-27-tombolet-cabaret",
-    "title": "TBA",
+    "title": "Tombolet Cabaret",
     "start": "2026-12-27",
     "end": null,
     "recurringWeekdays": [],
@@ -751,12 +751,12 @@
     "location": "Too Much, Lecce",
     "venueUrl": "https://share.google/4E3GtYQtnXRwnY1XP",
     "freeEntry": true,
-    "image": "images/TBACARD.jpg",
+    "image": "images/eventi/tomboletcabaret2627.jpg",
     "categories": ["giochi", "performance"]
   },
   {
     "id": "event-2027-01-03-tombolet-cabaret",
-    "title": "TBA",
+    "title": "Tombolet Cabaret",
     "start": "2027-01-03",
     "end": null,
     "recurringWeekdays": [],
@@ -764,7 +764,7 @@
     "location": "Too Much, Lecce",
     "venueUrl": "https://share.google/4E3GtYQtnXRwnY1XP",
     "freeEntry": true,
-    "image": "images/TBACARD.jpg",
+    "image": "images/eventi/tomboletcabaret2627.jpg",
     "categories": ["giochi", "performance"]
   }
 ]
