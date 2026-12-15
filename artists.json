@@ -190,6 +190,30 @@
     "path": "images/artist3/ospiti",
     "images": ["SARABROWN.jpg"],
     "cover": "SARABROWN.jpg"
+  },
+  {
+    "id": "pegasusjoint",
+    "name": "Pegasus Joint",
+    "role": "Drag",
+    "bio_short": "Pegasus Joint: drag kween salentina cu tuttu lu core.",
+    "bio_long": "Pegasus Joint è una drag(?) kween salentina cu tuttu lu core. Nata su Saturno e cresciuta su Marte, le sue prime parole furono: “Se fuma?” Eclettica, istintiva ed imprevedibile, PJ ci sfida a capire i suoi più oscuri ed intricati pensieri attraverso le sue performance inaspettate e profondamente personali. Gli piacciono molto le patatine fritte con la maionese. Per farla stare calma passatele un Joint e nessuno si farà male.",
+    "instagram": "https://www.instagram.com/pegasus_joint/",
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["PEGASUSJOINT.jpeg"],
+    "cover": "PEGASUSJOINT.jpeg"
+  },
+  {
+    "id": "kucciola",
+    "name": "Kucciola",
+    "role": "DJ",
+    "bio_short": "HYPERPOP DOLL INCAZZATA FULL TIME",
+    "bio_long": "HYPERPOP DOLL INCAZZATA FULL TIME",
+    "instagram": "https://www.instagram.com/kucciola_/",
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["kucciola.jpeg"],
+    "cover": "kucciola.jpeg"
   }
 
 ]
