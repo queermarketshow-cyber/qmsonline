@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a090b">
+  <title>TOMBOLA / QMS</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root { --pink:#ff3ea9; --black:#0a090b; --paper:#f8f5f1; --stroke:#353035; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--black); color:var(--paper); }
+    body { font-family: Impact, 'Arial Black', system-ui, sans-serif; overflow-x:hidden; }
+    button { font:inherit; cursor:pointer; }
+    button:focus-visible { outline:4px solid white; outline-offset:4px; }
+    .tombola-app { width:100%; min-height:100svh; padding:clamp(10px,1.4vw,24px); display:flex; flex-direction:column; gap:clamp(8px,1.2vh,16px); background:var(--black); }
+    .tm-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .tm-title { font-size:clamp(26px,3.5vw,66px); font-weight:1000; letter-spacing:-.055em; line-height:.95; margin:0; color:var(--paper); text-transform:uppercase; }
+    .tm-title em { color:var(--pink); font-style:normal; }
+    .tm-badge { border:2px solid var(--pink); padding:.35em .65em; color:var(--pink); font-family:Arial,sans-serif; font-size:clamp(11px,1vw,18px); font-weight:900; letter-spacing:.1em; }
+    .tm-main { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,24%); gap:clamp(10px,1.4vw,24px); flex:1; min-height:0; }
+    .tm-board { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); grid-template-rows:repeat(9,minmax(0,1fr)); gap:clamp(3px,.52vw,10px); min-height:0; }
+    .tm-number { display:flex; align-items:center; justify-content:center; min-width:0; border:2px solid var(--stroke); background:#151216; color:#e9e3e6; line-height:1; font-size:clamp(17px,3vw,59px); font-weight:1000; font-variant-numeric:tabular-nums; box-shadow:2px 2px 0 #000; transition:background .12s,color .12s,border-color .12s; }
+    .tm-number.called { background:var(--pink); color:#050405; border-color:var(--pink); }
+    .tm-number.latest { background:var(--paper); color:#090909; border-color:var(--paper); outline:3px solid var(--pink); outline-offset:-5px; }
+    .tm-side { display:flex; flex-direction:column; gap:clamp(10px,1.4vh,18px); min-height:0; }
+    .tm-last { border:3px solid var(--pink); background:#140b11; flex:1; min-height:160px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px; }
+    .tm-last-label { font:900 clamp(12px,1.2vw,19px)/1.1 Arial,sans-serif; letter-spacing:.12em; text-align:center; color:var(--pink); }
+    .tm-last-value { font-size:clamp(90px,14vw,280px); letter-spacing:-.08em; line-height:1; font-weight:1000; font-variant-numeric:tabular-nums; }
+    .tm-stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .tm-stat { background:#1d151b; border:1px solid #6d3c57; padding:clamp(8px,1vw,16px); }
+    .tm-stat b { display:block; font-size:clamp(25px,3vw,54px); line-height:1; color:var(--pink); }
+    .tm-stat span { font:700 clamp(10px,.92vw,15px) Arial,sans-serif; }
+    .tm-extract { border:0; background:var(--pink); color:#080708; font-size:clamp(22px,2.4vw,42px); text-transform:uppercase; padding:clamp(12px,1.8vh,26px) 10px; font-weight:1000; line-height:1.1; box-shadow:5px 5px 0 var(--paper); }
+    .tm-extract:hover:not(:disabled) { background:var(--paper); box-shadow:5px 5px 0 var(--pink); }
+    .tm-extract:disabled { opacity:.55; cursor:not-allowed; box-shadow:none; }
+    .tm-hint { font:700 clamp(11px,.9vw,16px) Arial,sans-serif; text-align:center; color:#d4bdca; }
+    .tm-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font:700 clamp(11px,.9vw,16px) Arial,sans-serif; }
+    .tm-history { color:#e8cddd; flex:1; min-width:200px; }
+    .tm-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .tm-secondary { background:#1d151b; color:var(--paper); border:2px solid #a05c82; padding:9px 12px; font:900 13px Arial,sans-serif; text-transform:uppercase; }
+    .tm-secondary:hover { border-color:var(--pink); color:var(--pink); }
+    @media (min-width:900px) and (min-height:550px) { .tombola-app { height:100svh; } }
+    @media (max-width:899px) { .tm-main { grid-template-columns:1fr; } .tm-board { aspect-ratio:10/9; } .tm-side { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; } .tm-last { grid-row:span 3; min-height:200px; } .tm-last-value { font-size:clamp(85px,20vw,200px); } .tm-number { font-size:clamp(17px,5vw,40px); } }
+    @media (max-width:480px) { .tm-board { gap:3px; } .tm-number { border-width:1px; font-size:clamp(14px,4.6vw,22px); } .tm-side { grid-template-columns:1fr; } .tm-last { grid-row:auto; min-height:150px; } .tm-last-value { font-size:110px; } .tm-hint { line-height:1.4; } }
+    @media (prefers-reduced-motion:reduce) { * { transition:none!important; } }
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <main class="tombola-app" id="tombolaApp">
+    <header class="tm-head">
+      <h1 class="tm-title">TOM<em>BOLA!</em></h1>
+      <span class="tm-badge">QMS / LIVE</span>
+    </header>
+    <section class="tm-main" aria-label="Tabellone e controlli tombola">
+      <div class="tm-board" id="board" aria-label="Numeri da 1 a 90"></div>
+      <aside class="tm-side">
+        <div class="tm-last" aria-live="polite" aria-atomic="true">
+          <span class="tm-last-label">ULTIMO NUMERO</span>
+          <strong class="tm-last-value" id="lastNumber">?</strong>
+        </div>
+        <div class="tm-stats">
+          <div class="tm-stat"><b id="calledCount">0</b><span>ESTRATTI</span></div>
+          <div class="tm-stat"><b id="remainingCount">90</b><span>RIMASTI</span></div>
+        </div>
+        <button type="button" class="tm-extract" id="drawButton" aria-keyshortcuts="Space">ESTRAI ↗</button>
+        <div class="tm-hint">PREMI <strong>SPAZIO</strong> PER ESTRARRE</div>
+      </aside>
+    </section>
+    <footer class="tm-foot">
+      <div class="tm-history" id="history" aria-label="Ultimi numeri estratti">ULTIMI: nessuno</div>
+      <div class="tm-actions">
+        <button type="button" class="tm-secondary" id="fullscreenButton">⛶ SCHERMO INTERO</button>
+        <button type="button" class="tm-secondary" id="resetButton">↻ NUOVA PARTITA</button>
+      </div>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const KEY = 'qms-tombola-drawn-v1';
+      const board = document.getElementById('board');
+      const lastNumber = document.getElementById('lastNumber');
+      const calledCount = document.getElementById('calledCount');
+      const remainingCount = document.getElementById('remainingCount');
+      const drawButton = document.getElementById('drawButton');
+      const resetButton = document.getElementById('resetButton');
+      const fullscreenButton = document.getElementById('fullscreenButton');
+      const history = document.getElementById('history');
+      const cells = new Map();
+      let drawn = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem(KEY) || '[]');
+        if (Array.isArray(stored) && stored.length <= 90 && stored.every(n => Number.isInteger(n) && n >= 1 && n <= 90) && new Set(stored).size === stored.length) drawn = stored;
+      } catch (_) { /* La pagina funziona anche senza memoria locale. */ }
+      for (let n = 1; n <= 90; n++) {
+        const cell = document.createElement('div');
+        cell.className = 'tm-number';
+        cell.textContent = n;
+        cell.setAttribute('aria-label', 'Numero ' + n);
+        board.appendChild(cell);
+        cells.set(n, cell);
+      }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(drawn)); } catch (_) {} }
+      function render() {
+        const called = new Set(drawn);
+        const latest = drawn.at(-1);
+        for (const [n, cell] of cells) {
+          cell.classList.toggle('called', called.has(n));
+          cell.classList.toggle('latest', n === latest);
+          cell.setAttribute('aria-label', `Numero ${n}${n === latest ? ', ultimo estratto' : called.has(n) ? ', estratto' : ', non estratto'}`);
+        }
+        lastNumber.textContent = latest ?? '?';
+        calledCount.textContent = drawn.length;
+        remainingCount.textContent = 90 - drawn.length;
+        history.textContent = 'ULTIMI: ' + (drawn.length ? drawn.slice(-8).reverse().join(' · ') : 'nessuno');
+        drawButton.disabled = drawn.length === 90;
+        drawButton.textContent = drawn.length === 90 ? 'TUTTI ESTRATTI ✓' : 'ESTRAI ↗';
+      }
+      function draw() {
+        if (drawn.length >= 90) return;
+        const used = new Set(drawn);
+        const remaining = [];
+        for (let n = 1; n <= 90; n++) if (!used.has(n)) remaining.push(n);
+        const random = new Uint32Array(1);
+        let index;
+        if (globalThis.crypto?.getRandomValues) {
+          const max = Math.floor(4294967296 / remaining.length) * remaining.length;
+          do { crypto.getRandomValues(random); } while (random[0] >= max);
+          index = random[0] % remaining.length;
+        } else index = Math.floor(Math.random() * remaining.length);
+        drawn.push(remaining[index]);
+        save();
+        render();
+      }
+      drawButton.addEventListener('click', draw);
+      document.addEventListener('keydown', (event) => {
+        if (event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+        const target = event.target;
+        if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        event.preventDefault();
+        // Evita che il tasto Spazio attivi anche un pulsante con il click sintetico.
+        draw();
+      });
+      resetButton.addEventListener('click', () => {
+        if (!drawn.length || window.confirm('Vuoi cancellare tutte le estrazioni e iniziare una nuova partita?')) {
+          drawn = []; save(); render();
+        }
+      });
+      fullscreenButton.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        } catch (_) { /* Alcuni browser non consentono lo schermo intero. */ }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        fullscreenButton.textContent = document.fullscreenElement ? '⛶ ESCI DA SCHERMO INTERO' : '⛶ SCHERMO INTERO';
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
