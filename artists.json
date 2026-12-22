@@ -200,8 +200,8 @@
     "instagram": "https://www.instagram.com/pegasus_joint/",
     "type": "guest",
     "path": "images/artist3/ospiti",
-    "images": ["PEGASUSJOINT.jpeg"],
-    "cover": "PEGASUSJOINT.jpeg"
+    "images": ["pegasusjoint.jpeg"],
+    "cover": "pegasusjoint.jpeg"
   },
   {
     "id": "kucciola",
