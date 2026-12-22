@@ -214,6 +214,18 @@
     "path": "images/artist3/ospiti",
     "images": ["kucciola.jpeg"],
     "cover": "kucciola.jpeg"
+  },
+  {
+    "id": "babyloniax",
+    "name": "BABY.LONIAX",
+    "role": "DJ",
+    "bio_short": "Performance Artist multimediale, intreccia bassi, dnb/dabkhe, techno-acid, linee di basso profonde ed extravagant.",
+    "bio_long": "BABY.LONIAX is a multimedia Performance Artist from the SWANA region, based in Bochum & Cologne. Their DJ sets draw from a wide spectrum of electronic music and diverse influences from SWANA soundscape. They weaves bass, dnb/dabkhe, techno-acid, deep and extravagant basslines into sets that blend the familiar with the unexpected rhythms and harmonics.",
+    "instagram": "https://www.instagram.com/baby.loniax/",
+    "type": "guest",
+    "path": "images/artist3/ospiti",
+    "images": ["babyloniax.jpg"],
+    "cover": "babyloniax.jpg"
   }
 
 
